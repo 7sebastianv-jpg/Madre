@@ -1,0 +1,17 @@
+{
+  "name": "Tandas de costura",
+  "short_name": "Tandas",
+  "description": "Tandas, procesos y cuentas del taller",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5a1140",
+  "theme_color": "#5a1140",
+  "icons": [
+    { "src": "iconos/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
