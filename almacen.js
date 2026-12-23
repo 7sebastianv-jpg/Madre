@@ -1,10 +1,11 @@
 // Guarda todo en el celular (IndexedDB). Misma forma que usa la app: doc(ruta) y collection(nombre).
 window.almacen = async () => {
-  const COLS = ['tandas', 'pagos', 'hojas', 'ajustes'];
+  const COLS = ['tandas', 'pagos', 'hojas', 'ajustes', 'trabajadoras', 'trabajos', 'abonos'];
   const idb = await new Promise((ok, mal) => {
-    const r = indexedDB.open('tandas-costura', 1);
-    r.onupgradeneeded = () => COLS.forEach(c => r.result.createObjectStore(c));
-    r.onsuccess = () => ok(r.result);
+    const r = indexedDB.open('tandas-costura', 2);
+    // Al subir de versión solo se crean los cajones que faltan; lo guardado no se toca.
+    r.onupgradeneeded = () => COLS.forEach(c => { if (!r.result.objectStoreNames.contains(c)) r.result.createObjectStore(c); });
+    r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); };
     r.onerror = () => mal(r.error);
   });
   navigator.storage?.persist?.().catch(() => {});

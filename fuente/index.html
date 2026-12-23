@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tandas de costura</title>
-<meta name="claude:search" content="App para el celular que lleva las tandas de un taller de costura. Se anota cada tanda con su prenda, cantidad, precio y fecha de entrega, se reparte por colores y tallas, se revisan los insumos y la entrega con listas, se anotan prendas dañadas o faltantes, se arma la cuenta de cobro para WhatsApp, se copian y pegan los datos como copia de seguridad, se crean hojas de procesos por prenda en su propio apartado y se marcan por color, se suman las prendas hechas cada día, se ve el mínimo diario para cumplir con las fechas según los días de trabajo y se registran entregas y pagos para saber cuánto deben. Fondo color vino y avance dibujado como una cinta métrica amarilla. También: control de producción, cuaderno de modista, cuentas por cobrar.">
+<meta name="claude:search" content="App para el celular que lleva las tandas de un taller de costura. Se anota cada tanda con su prenda, cantidad, precio y fecha de entrega, se reparte por colores y tallas, se revisan los insumos y la entrega con listas, se anotan prendas dañadas o faltantes, se arma la cuenta de cobro para WhatsApp, se copian y pegan los datos como copia de seguridad, se reparten procesos a las trabajadoras y se lleva cuánto se les debe, se crean hojas de procesos con precio por prenda en su propio apartado y se marcan por color, se suman las prendas hechas cada día, se ve el mínimo diario para cumplir con las fechas según los días de trabajo y se registran entregas y pagos para saber cuánto deben. Fondo color vino y avance dibujado como una cinta métrica amarilla. También: control de producción, cuaderno de modista, cuentas por cobrar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d0716);--ink:light-dark(#2b0a20,#ffeef4);--soft:light-dark(#6d4a60,#d3a9bf);--card:light-dark(#ffe3ea,#38112b);--line:light-dark(#e7b9c8,#66304f);--vino:#5a1140;--btn:light-dark(#5a1140,#ffd21f);--onbtn:light-dark(#fff,#2b0a20);--red:light-dark(#b3122f,#ff9aa8);--tape:#ffd21f}
@@ -35,8 +35,8 @@ button:disabled{opacity:.45;cursor:default}
 .item{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;font-weight:400}
 .item b{display:block;overflow-wrap:anywhere}.item span:last-child{flex:none;font-weight:600;text-align:end}
 .empty{text-align:center;padding:26px 0}.empty svg{width:min(260px,70%);height:auto}.empty p{margin:8px auto 18px;max-width:34ch}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg)}
-nav a{font-size:min(1.06rem,4.7vw);padding:18px 2px;text-align:center;font-weight:600;color:var(--soft);text-decoration:none}
+nav{display:grid;grid-template-columns:repeat(5,auto);border-top:1px solid var(--line);background:var(--bg)}
+nav a{font-size:min(1.06rem,4.1vw);padding:18px 2px;text-align:center;font-weight:600;color:var(--soft);text-decoration:none}
 nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 4px var(--tape)}
 dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);width:min(480px,calc(100% - 24px));padding:22px;max-height:92%}
 dialog::backdrop{background:#2b0a20b0}
@@ -48,11 +48,11 @@ label input,label textarea,label select{color:inherit;font:inherit;display:block
 .dot{display:inline-block;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);vertical-align:-3px;margin-inline-end:8px}
 .col{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}.col:first-child{border:0}.col p{flex:1;overflow-wrap:anywhere}.cols{margin-top:10px}.col span.q{white-space:nowrap}
 .fila{display:grid;grid-template-columns:1fr 1fr 3rem;gap:8px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.fila>input{grid-column:1/-1}.fila label{margin:0}.fila input{width:100%;min-height:3rem;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.fila button{padding:0}
-.paso{display:grid;grid-template-columns:22px minmax(0,1fr) 44px 44px 44px;gap:6px;align-items:center;margin-bottom:8px}.paso textarea{display:block;resize:none;overflow:hidden;line-height:1.3;width:100%;min-height:3rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.paso button{padding:0;min-height:3rem}ol{margin:12px 0 0;padding-inline-start:26px;overflow-wrap:anywhere}li{padding:3px 0}li::marker{font-weight:700}
+.paso{display:grid;grid-template-columns:1.4rem minmax(0,1fr) 2.9rem 2.9rem 2.9rem;gap:6px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}.paso textarea{grid-column:2/-1}.paso input{grid-column:2;width:100%;min-height:3rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.xl .paso{grid-template-columns:1.4rem 1fr 1fr 1fr}.xl .paso input{grid-column:2/-1}.xl .paso button:first-of-type{grid-column:2}.paso textarea{display:block;resize:none;overflow:hidden;line-height:1.3;width:100%;min-height:3rem;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.paso button{padding:0;min-height:3rem}ol{margin:12px 0 0;padding-inline-start:26px;overflow-wrap:anywhere}li{padding:3px 0}li span{float:inline-end;font-weight:600;margin-inline-start:10px}li::marker{font-weight:700}
 #meta{margin-top:16px}#metaT{color:#fff;font-size:1.188rem;font-weight:600}#bdias{margin-top:14px;border-color:#b0668f}#semana{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}#semana button[aria-checked=true]{background:var(--tape);color:#2b0a20;border-color:#2b0a20}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px;text-align:center;min-width:78px;font-weight:500}th:first-child{text-align:start;min-width:124px;max-width:150px;overflow-wrap:anywhere;position:sticky;left:0;background:var(--card)}thead th{background:var(--card);vertical-align:bottom}td button{width:3rem;padding:0;font-size:1.5rem;line-height:1;background:var(--bg)}td button[aria-checked=true]{background:var(--tape);color:#2b0a20;border-color:#2b0a20}
 section>.in:last-child{padding-bottom:90px}
-.cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.cuenta button{min-height:4rem;font-size:1.4rem;padding:4px}.xl .two{grid-template-columns:minmax(0,1fr);gap:0}.xl .paso{grid-template-columns:1.4rem 1fr 1fr 1fr}.xl .paso textarea{grid-column:2/-1}.xl .paso button:first-of-type{grid-column:2}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres button{padding:6px 4px;display:block;text-align:center;margin:0}[aria-checked=true].op,[aria-checked=true].op1{background:var(--tape);color:#2b0a20;border-color:#2b0a20}a.wide{display:grid;place-items:center;text-align:center;min-height:3rem;border-radius:12px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--onbtn)}summary{font-weight:600;padding:12px 0;cursor:pointer}#c-txt{line-height:1.4}.op{display:flex;justify-content:space-between;gap:10px;width:100%;margin-bottom:8px;text-align:start}
+.cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.cuenta button{min-height:4rem;font-size:1.4rem;padding:4px}.xl .two{grid-template-columns:minmax(0,1fr);gap:0}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres button{padding:6px 4px;display:block;text-align:center;margin:0}[aria-checked=true].op,[aria-checked=true].op1{background:var(--tape);color:#2b0a20;border-color:#2b0a20}a.wide{display:grid;place-items:center;text-align:center;min-height:3rem;border-radius:12px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--onbtn)}summary{font-weight:600;padding:12px 0;cursor:pointer}#c-txt{line-height:1.4}.op{display:flex;justify-content:space-between;gap:10px;width:100%;margin-bottom:8px;text-align:start}
 .con .uno{display:none}.fila>button{grid-column:3}.con>input{grid-column:1/3}.tt{grid-column:1/-1;display:grid;grid-template-columns:minmax(3.4rem,auto) 1fr 1fr;gap:8px;align-items:center}.tt:empty{display:none}.tt b{font-weight:600}.tt input{width:100%;min-height:3rem;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.tt button{grid-column:1/-1}.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.ins{border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.ins .row{margin-top:8px}[aria-checked=true].falta{background:var(--red);color:var(--bg);border-color:var(--red)}.tallas{font-size:.95rem;padding-bottom:8px;margin-top:-4px}.tallas span{display:inline-block;margin-inline-end:14px;white-space:nowrap}
 #toast{position:fixed;inset:auto 14px 84px;margin:auto;max-width:460px;background:#2b0a20;color:#fff;border:1px solid #804466;border-radius:14px;padding:8px 10px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #toast button{border:0;color:var(--tape)}[hidden]{display:none!important}
@@ -65,6 +65,8 @@ section>.in:last-child{padding-bottom:90px}
 <div class="in"><button class="main wide" style="margin-top:18px" data-a="pago" disabled>Anotar un pago</button><p id="aviso" class="red" style="margin-top:14px"></p><button class="wide" id="bcobro" data-a="cobro" hidden>Hacer cuenta de cobro</button><h2>Entregas y pagos</h2><div id="movs"></div></div></section>
 <section id="v-procesos" hidden><header><div class="in"><h1>Hojas de procesos</h1><p>Los pasos de cada prenda, en el orden en que se cosen</p></div></header>
 <div class="in"><button class="main wide" style="margin-top:18px" data-a="nuevahoja" disabled>Crear hoja nueva</button><div id="hojas" style="margin-top:18px"></div></div></section>
+<section id="v-equipo" hidden><header><div class="in"><h1>Trabajadoras</h1><div class="big" id="eqDebe"></div><p id="eqTxt"></p></div></header>
+<div class="in"><button class="main wide" style="margin-top:18px" data-a="nuevatrab" disabled>Agregar trabajadora</button><div id="equipo" style="margin-top:18px"></div><details id="exT" hidden><summary>Ya no trabajan aquí</summary><div id="exL"></div></details></div></section>
 <section id="v-datos" hidden><header><div class="in"><h1>Datos</h1><p id="dDonde"></p></div></header>
 <div class="in"><button class="main wide" style="margin-top:18px" id="instalar" hidden>Instalar en este celular</button>
 <h2>Tamaño de la letra</h2><div class="tres" role="radiogroup" aria-label="Tamaño de la letra"><button class="op" role="radio" data-a="letra" data-k="1">Normal</button><button class="op" role="radio" data-a="letra" data-k="1.15">Grande</button><button class="op" role="radio" data-a="letra" data-k="1.35">Muy grande</button></div>
@@ -76,7 +78,7 @@ section>.in:last-child{padding-bottom:90px}
 <div class="row" style="margin-top:0"><button data-a="revisar">Revisar lo pegado</button><button data-a="archivo">Abrir una copia</button></div><input type="file" id="d-archivo" accept=".json,.txt,application/json,text/plain" hidden>
 <div id="d-res" class="card" style="margin-top:16px" role="status" hidden><p id="d-resT"></p><div id="d-resB"><button class="main wide" data-a="juntar">Juntar con lo que hay</button><button class="wide red" data-a="reemplazar">Reemplazar todo lo que hay</button></div></div></div></section>
 </main>
-<nav><a href="#tandas">Tandas</a><a href="#procesos">Procesos</a><a href="#plata">Plata</a><a href="#datos">Datos<i id="punto" hidden> •</i></a></nav>
+<nav><a href="#tandas">Tandas</a><a href="#procesos">Procesos</a><a href="#equipo">Equipo</a><a href="#plata">Plata</a><a href="#datos">Datos<i id="punto" hidden> •</i></a></nav>
 <div id="toast" role="status" hidden><span id="toastT"></span><button id="undo">Deshacer</button></div>
 
 <dialog id="d-tanda" aria-labelledby="t-h"><form><h2 id="t-h">Tanda nueva</h2>
@@ -94,7 +96,7 @@ section>.in:last-child{padding-bottom:90px}
 <dialog id="d-proc" aria-labelledby="r-h"><form><h2 id="r-h">Hoja nueva</h2>
 <label>¿Para qué prenda es?<input id="r-nombre" required maxlength="80" autocomplete="off"></label>
 <label id="r-desde">Empezar con los pasos de<select id="t-copia"></select></label>
-<p style="font-weight:500;margin-bottom:6px">Pasos, en orden</p><div id="lpasos"></div>
+<p style="font-weight:500;margin-bottom:6px">Pasos, en orden, y lo que pagas por cada prenda</p><div id="lpasos"></div>
 <button type="button" class="wide" data-a="paso" style="margin:0 0 4px">Agregar un paso</button>
 <div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><button type="button" class="wide red" id="r-borrar" data-a="borrar">Borrar hoja</button></form></dialog>
 
@@ -114,6 +116,25 @@ section>.in:last-child{padding-bottom:90px}
 
 <dialog id="d-ins" aria-labelledby="i-h"><h2 id="i-h">Insumos</h2><p id="i-plazo" class="soft"></p><div id="i-lista"></div>
 <form style="margin-top:16px"><label>Insumo<input id="i-nombre" maxlength="80" autocomplete="off" placeholder="Elástico, bolsas, etiquetas…"></label><label>¿Cuánto debe llegar?<input id="i-cant" maxlength="40" autocomplete="off" placeholder="100 unidades"></label><button class="wide">Agregar insumo</button></form><button type="button" class="main wide" data-a="cerrar">Listo</button></dialog>
+
+<dialog id="d-trab" aria-labelledby="w1-h"><form><h2 id="w1-h">Trabajadora nueva</h2><label>Nombre<input id="w-nombre" required maxlength="60" autocomplete="off"></label><label>Nota<input id="w-nota" maxlength="200" autocomplete="off" placeholder="Qué procesos sabe, qué máquinas tiene…"></label>
+<div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><button type="button" class="wide red" id="w-quitar" data-a="quitatrab">Ya no trabaja aquí</button></form></dialog>
+
+<dialog id="d-asig" aria-labelledby="a-h"><form><h2 id="a-h">Poner trabajo</h2>
+<label>¿A quién?<select id="a-trab"></select></label><label>¿De qué tanda?<select id="a-tanda"></select></label>
+<label>¿Qué proceso?<select id="a-paso"></select></label><label id="a-otroL">Escribe el proceso<input id="a-otro" maxlength="80" autocomplete="off"></label>
+<label id="a-colL">¿De qué color?<select id="a-color"></select></label>
+<div class="two"><label>¿Cuántas le tocan?<input id="a-cant" inputmode="numeric" required></label><label>Pago por prenda<input id="a-precio" inputmode="numeric"></label></div><p id="a-info" class="soft" style="margin-bottom:14px"></p>
+<label id="a-hechasL">¿Cuántas lleva hechas?<input id="a-hechas" inputmode="numeric"></label>
+<div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><button type="button" class="wide red" id="a-borrar" data-a="borrar">Borrar trabajo</button></form></dialog>
+
+<dialog id="d-avance" aria-labelledby="v-h"><form><h2 id="v-h">¿Cuántas hizo?</h2><p id="v-info" class="soft" style="margin-bottom:12px"></p><label>Se suman a las que ya lleva<input id="v-cant" inputmode="numeric" required></label>
+<div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Sumar</button></div><button type="button" class="wide" data-a="terminotodo">Ya terminó todas</button></form></dialog>
+
+<dialog id="d-abono" aria-labelledby="b-h"><form><h2 id="b-h">Pagarle</h2><p id="b-info" class="soft" style="margin-bottom:12px"></p><label>¿Cuánto le pagas?<input id="b-monto" inputmode="numeric" required></label><label>¿Qué día?<input id="b-fecha" type="date" required></label><label>Nota<input id="b-nota" maxlength="200"></label>
+<div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><button type="button" class="wide red" id="b-borrar" data-a="borrar">Borrar pago</button></form></dialog>
+
+<dialog id="d-cuenta" aria-labelledby="k-h"><h2 id="k-h"></h2><p id="k-info"></p><div id="k-lista"></div><button type="button" class="main wide" data-a="cerrar">Listo</button></dialog>
 
 <dialog id="d-dias" aria-labelledby="w-h"><h2 id="w-h">Días de trabajo</h2><p>Marca los días que coses. El mínimo se reparte solo entre esos días.</p><div id="semana"><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="1">Lunes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="2">Martes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="3">Miércoles</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="4">Jueves</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="5">Viernes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="6">Sábado</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="0">Domingo</button></div><div class="row"><button type="button" data-a="cerrar" class="main">Listo</button></div></dialog>
 
@@ -139,9 +160,9 @@ const hoy=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,
 const utc=s=>{const[a,b,c]=String(s).split('-').map(Number);return Date.UTC(a,b-1,c)},dias=s=>Math.round((utc(s)-utc(hoy()))/864e5);
 const okF=s=>/^\d{4}-\d\d-\d\d$/.test(s),fecha=s=>okF(s)?new Date(utc(s)).toLocaleDateString('es',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}):'sin fecha';
 const pl=(k,a,b)=>num(k)+' '+(k===1?a:b);
-const local=!!window.almacen;let mudo=false,db=null,base={tandas:{},pagos:{},hojas:{},ajustes:{}},pend={},got={},edit=null,abierto=null,paraTanda=null,undoFn=null,tt;
+const local=!!window.almacen;let mudo=false,db=null,base={tandas:{},pagos:{},hojas:{},ajustes:{},trabajadoras:{},trabajos:{},abonos:{}},pend={},got={},edit=null,abierto=null,paraTanda=null,undoFn=null,tt;
 const all=c=>{const r={...base[c]};for(const p in pend){const[k,id]=p.split('/');if(k===c){if(pend[p].del)delete r[id];else r[id]={...r[id],...pend[p].d}}}return Object.entries(r).map(([id,d])=>({...d,id}))};
-const COL=['tandas','pagos','hojas','ajustes'],listo=()=>COL.every(c=>got[c]);
+const COL=['tandas','pagos','hojas','ajustes','trabajadoras','trabajos','abonos'],listo=()=>COL.every(c=>got[c]);
 const uno=(c,id)=>all(c).find(x=>x.id===id);
 // Novedades: prendas que faltaron o se dañaron. No se cosen ni se entregan; las dañadas se cobran solo si la empresa las paga.
 const nov=t=>Array.isArray(t.novedades)?t.novedades:[],cuantas=L=>L.reduce((a,x)=>a+n(x.cantidad),0);
@@ -184,22 +205,62 @@ const limpio=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u
 const hojas=()=>all('hojas').sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));
 function ponCopias(){copias=[...hojas().map(h=>[h.nombre,lista(h)]),...all('tandas').filter(t=>lista(t).length&&!uno('hojas',t.hojaId)).sort((x,y)=>y.creada-x.creada).filter((t,i,A)=>A.findIndex(x=>x.prenda===t.prenda)===i).map(t=>['Tanda '+t.prenda,lista(t)]),...Object.entries(EJ).map(([k,v])=>[k+' (ejemplo)',v.map(nombre=>({nombre}))])];
   $('t-copia').innerHTML='<option value="">Hoja en blanco</option>'+copias.map((c,i)=>`<option value="${i}">${esc(c[0])}</option>`).join('')}
-$('t-copia').addEventListener('change',e=>{const c=copias[e.target.value];ponPasos(c?c[1].map(p=>({nombre:p.nombre})):[{}])});
-function filaPaso(p={}){const d=document.createElement('div');d.className='paso';d.dataset.p=p.id||nid();d.innerHTML='<b></b><textarea rows="1" maxlength="80" aria-label="Paso"></textarea><button type="button" data-a="sube" aria-label="Subir paso">↑</button><button type="button" data-a="baja" aria-label="Bajar paso">↓</button><button type="button" data-a="quitapaso" aria-label="Quitar paso">×</button>';d.querySelector('textarea').value=p.nombre||'';return d}
+$('t-copia').addEventListener('change',e=>{const c=copias[e.target.value];ponPasos(c?c[1].map(p=>({nombre:p.nombre,precio:p.precio})):[{}])});
+function filaPaso(p={}){const d=document.createElement('div');d.className='paso';d.dataset.p=p.id||nid();d.innerHTML='<b></b><textarea rows="1" maxlength="80" aria-label="Paso"></textarea><input inputmode="numeric" maxlength="12" aria-label="Pago por prenda" placeholder="$ por prenda"><button type="button" data-a="sube" aria-label="Subir paso">↑</button><button type="button" data-a="baja" aria-label="Bajar paso">↓</button><button type="button" data-a="quitapaso" aria-label="Quitar paso">×</button>';d.querySelector('textarea').value=p.nombre||'';d.querySelector('input').value=n(p.precio)?num(p.precio):'';return d}
 const alto=()=>$('lpasos').querySelectorAll('textarea').forEach(e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'});
-$('lpasos').addEventListener('input',alto);
+$('lpasos').addEventListener('input',e=>{if(e.target.matches('input')){const v=dig(e.target.value);e.target.value=v?num(v):''}else alto()});
 function numera(){const L=[...$('lpasos').children];L.forEach((d,i)=>{d.firstChild.textContent=i+1;d.querySelector('[data-a=sube]').disabled=!i;d.querySelector('[data-a=baja]').disabled=i===L.length-1});alto()}
 function ponPasos(P){$('lpasos').replaceChildren(...P.map(filaPaso));numera()}
-const leePasos=()=>[...$('lpasos').children].map(d=>({id:d.dataset.p,nombre:d.querySelector('textarea').value.replace(/\s+/g,' ').trim()}));
+const leePasos=()=>[...$('lpasos').children].map(d=>({id:d.dataset.p,nombre:d.querySelector('textarea').value.replace(/\s+/g,' ').trim(),precio:dig(d.querySelector('input').value)}));
 $('lpasos').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('textarea')){e.preventDefault();const d=filaPaso();e.target.closest('.paso').after(d);numera();d.querySelector('textarea').focus()}});
 function ponHojas(v){const t=edit&&uno('tandas',edit),propios=t&&lista(t).length&&!uno('hojas',t.hojaId);
   $('t-hoja').innerHTML=(propios?'<option value="_">Los pasos que ya tiene</option>':'')+'<option value="">Sin hoja por ahora</option>'+hojas().map(h=>`<option value="${esc(h.id)}">${esc(h.nombre)}</option>`).join('');$('t-hoja').value=v??(propios?'_':uno('hojas',t?.hojaId)?t.hojaId:'')}
 function tarjetaHoja(h){const L=lista(h),u=all('tandas').filter(t=>!t.entregada&&t.hojaId===h.id).length;
-  return`<article class="card"><div class="top"><div><h3>${esc(h.nombre)}</h3><p class="soft">${pl(L.length,'paso','pasos')}${u?`, en uso en ${pl(u,'tanda','tandas')}`:''}</p></div><button data-a="edithoja" data-id="${esc(h.id)}">Editar</button></div><ol>${L.map(p=>`<li>${esc(p.nombre)}</li>`).join('')}</ol></article>`}
+  return`<article class="card"><div class="top"><div><h3>${esc(h.nombre)}</h3><p class="soft">${pl(L.length,'paso','pasos')}${u?`, en uso en ${pl(u,'tanda','tandas')}`:''}${suman(L,'precio')?`. Suman ${plata(suman(L,'precio'))} por prenda`:''}</p></div><button data-a="edithoja" data-id="${esc(h.id)}">Editar</button></div><ol>${L.map(p=>`<li>${n(p.precio)?`<span>${plata(n(p.precio))}</span>`:''}${esc(p.nombre)}</li>`).join('')}</ol></article>`}
 const marcada=(t,c,p)=>!!t.marcas?.[c+'_'+p];
+// Trabajadoras. Cada trabajo guarda su precio y sus nombres, así la cuenta no cambia si después cambia la hoja o se borra la tanda.
+const deTrab=(c,id)=>all(c).filter(x=>x.trab===id);
+const deuda=id=>deTrab('trabajos',id).reduce((a,x)=>a+n(x.hechas)*n(x.precio),0)-suman(deTrab('abonos',id),'monto');
+const equipo=()=>all('trabajadoras').sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));
+const deudaTotal=()=>equipo().reduce((a,w)=>a+Math.max(0,deuda(w.id)),0);
+const detalle=x=>[x.tandaNombre,x.colorNombre].filter(Boolean).join(', ');
+const saldo=d=>d<0?`Le adelantaste <b>${plata(d)}</b>`:d?`Le debes <b>${plata(d)}</b>`:'No le debes nada';
+function quienes(t,p){const L=all('trabajos').filter(x=>x.tanda===t.id&&x.paso===p.id),m=new Map();for(const x of L){const v=m.get(x.trab)||[0,0];m.set(x.trab,[v[0]+n(x.hechas),v[1]+n(x.cantidad)])}
+  return[...m].map(([w,v])=>`<br><span class="soft">${esc(uno('trabajadoras',w)?.nombre||'')}: ${num(v[0])} de ${num(v[1])}</span>`).join('')}
+// Prendas de un proceso que todavía no le tocan a nadie.
+function libres(t,paso,color,salvo){const L=all('trabajos').filter(x=>x.tanda===t.id&&x.paso===paso&&x.id!==salvo),tot=util(t)-suman(L,'cantidad'),c=cols(t).find(c=>c.id===color);
+  return Math.max(0,c?Math.min(tot,util(t,c)-suman(L.filter(x=>x.color===color),'cantidad')):tot)}
+function pintaEquipo(){
+  const E=equipo(),A=E.filter(w=>!w.inactiva),X=E.filter(w=>w.inactiva),d=deudaTotal();
+  $('eqDebe').textContent=plata(d);$('eqDebe').hidden=!E.length;$('eqTxt').textContent=E.length?(d?'es lo que les debes por lo que ya hicieron':'No les debes nada por ahora'):'Qué le toca a cada una y cuánto se le debe';
+  $('equipo').innerHTML=A.map(w=>{const i=esc(w.id),T=deTrab('trabajos',w.id).filter(x=>n(x.hechas)<n(x.cantidad)).sort((a,b)=>a.creado-b.creado);
+    return`<article class="card"><div class="top"><div><h3>${esc(w.nombre)}</h3><p>${saldo(deuda(w.id))}</p>${w.nota?`<p class="soft" style="overflow-wrap:anywhere">${esc(w.nota)}</p>`:''}</div><button data-a="edittrab" data-id="${i}">Editar</button></div>
+    <div class="cols">${T.map(x=>`<div class="col"><p><b>${esc(x.proceso)}</b><br><span class="soft">${detalle(x)?esc(detalle(x))+'<br>':''}${num(n(x.hechas))} de ${num(n(x.cantidad))}${n(x.precio)?', a '+plata(n(x.precio)):', sin precio'}</span></p><button data-a="avance" data-id="${esc(x.id)}" aria-label="Sumar a ${esc(x.proceso)}">Sumar</button></div>`).join('')||'<p class="soft">No tiene trabajo pendiente.</p>'}</div>
+    <button class="wide main" data-a="asignar" data-id="${i}">Poner trabajo</button><div class="par"><button data-a="pagarle" data-id="${i}">Pagarle</button><button data-a="cuenta" data-id="${i}">Ver cuenta</button></div></article>`}).join('')||'<p class="soft" style="text-align:center;padding:26px 0">Agrega a cada trabajadora. Después le pones qué proceso y cuántas prendas le tocan, y la app lleva la cuenta de lo que le debes.</p>';
+  $('exT').hidden=!X.length;$('exL').innerHTML=X.map(w=>`<button class="item" data-a="cuenta" data-id="${esc(w.id)}"><span><b>${esc(w.nombre)}</b></span><span>${deuda(w.id)?plata(deuda(w.id)):''}</span></button>`).join('')}
+function verCuenta(){const w=uno('trabajadoras',edit);if(!w)return;$('k-h').textContent=w.nombre;$('k-info').innerHTML=saldo(deuda(w.id));
+  $('k-lista').innerHTML=[...deTrab('trabajos',w.id).map(x=>({f:x.fecha,c:n(x.creado),h:`<button type="button" class="item" data-a="editasig" data-id="${esc(x.id)}"><span><b>${esc(x.proceso)}</b><span class="soft">${detalle(x)?esc(detalle(x))+'. ':''}${num(n(x.hechas))} de ${num(n(x.cantidad))}, ${esc(fecha(x.fecha))}</span></span><span>${n(x.precio)?'+ '+plata(n(x.hechas)*n(x.precio)):'<span class="red">Poner precio</span>'}</span></button>`})),
+    ...deTrab('abonos',w.id).map(x=>({f:x.fecha,c:n(x.creado),h:`<button type="button" class="item" data-a="editabono" data-id="${esc(x.id)}"><span><b>Le pagaste</b><span class="soft">${esc(fecha(x.fecha))}${x.nota?', '+esc(x.nota):''}</span></span><span>− ${plata(n(x.monto))}</span></button>`}))].sort((a,b)=>a.f===b.f?b.c-a.c:a.f<b.f?1:-1).map(x=>x.h).join('')||'<p class="soft" style="padding:16px 0">Todavía no tiene trabajos ni pagos.</p>'}
+const opc=(L,v)=>L.map(([k,l])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(l)}</option>`).join('');
+function llenaAsig(v){const x=uno('trabajos',edit);
+  $('a-h').textContent=x?'Editar trabajo':'Poner trabajo';$('a-borrar').hidden=$('a-hechasL').hidden=!x;
+  $('a-trab').innerHTML=opc(equipo().filter(w=>!w.inactiva||w.id===v['a-trab']).map(w=>[w.id,w.nombre]),v['a-trab']);
+  const T=all('tandas').filter(t=>!t.entregada||t.id===v['a-tanda']).sort((a,b)=>b.creada-a.creada).map(t=>[t.id,titulo(t)]);if(x?.tanda&&!uno('tandas',x.tanda))T.push([x.tanda,x.tandaNombre]);
+  $('a-tanda').innerHTML=opc([...T,['','Otro trabajo, sin tanda']],v['a-tanda']??T[0]?.[0]);llenaPasos(v['a-paso'],v['a-color'],!!v['a-cant'])}
+function llenaPasos(paso,color,quieto){const t=uno('tandas',$('a-tanda').value),x=uno('trabajos',edit),P=t?pasos(t).map(p=>[p.id,p.nombre+(n(p.precio)?', '+plata(n(p.precio)):'')]):[];
+  if(x?.paso&&paso===x.paso&&!P.some(p=>p[0]===x.paso))P.push([x.paso,x.proceso]);
+  const C=t?cols(t).map(c=>[c.id,c.nombre]):[];if(x?.color&&color===x.color&&!C.some(c=>c[0]===x.color))C.push([x.color,x.colorNombre]);
+  const libre=t&&P.find(p=>libres(t,p[0],'',edit)>0);
+  $('a-paso').innerHTML=opc([...P,['','Otro proceso']],paso??libre?.[0]??P[0]?.[0]);$('a-color').innerHTML=opc([['','Todos los colores'],...C],color);$('a-colL').hidden=!C.length;cambiaAsig(quieto)}
+function cambiaAsig(quieto){const t=uno('tandas',$('a-tanda').value),k=$('a-paso').value,p=t&&pasos(t).find(p=>p.id===k);
+  $('a-otroL').hidden=!!k;const q=t&&k?libres(t,k,$('a-color').value,edit):null;
+  if(!quieto){$('a-cant').value=q||'';$('a-precio').value=n(p?.precio)?num(p.precio):''}
+  $('a-info').textContent=[q===null?'':q?`${q===1?'Queda 1':'Quedan '+num(q)} sin repartir.`:'Todas las de este proceso ya están repartidas.',p&&!n(p.precio)?'El pago queda guardado también en el proceso.':''].filter(Boolean).join(' ')}
+$('a-tanda').addEventListener('change',()=>llenaPasos());for(const i of['a-paso','a-color'])$(i).addEventListener('change',()=>cambiaAsig(!!edit));
+let luego=null,trabAbono=null;
 function pintaHoja(){const t=abierto==='hoja'&&uno('tandas',edit);if(!t)return;
   $('h-h').textContent='Procesos de '+t.prenda;const E=ejes(t),i=esc(t.id),box=$('hoja').querySelector('.scroll'),x=box?.scrollLeft||0;
-  $('hoja').innerHTML=pasos(t).length?`<div class="scroll"><table><thead><tr><th>Proceso</th>${E.map(c=>`<th>${tono(c.nombre)}${esc(c.nombre)}<br><span class="soft">${num(n(c.cantidad))}</span></th>`).join('')}</tr></thead><tbody>${pasos(t).map(p=>`<tr><th>${esc(p.nombre)}</th>${E.map(c=>{const m=marcada(t,c.id,p.id);return`<td><button role="checkbox" aria-checked="${m}" aria-label="${esc(p.nombre+', '+c.nombre)}" data-a="marca" data-id="${i}" data-k="${esc(c.id+'_'+p.id)}">${m?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>`
+  $('hoja').innerHTML=pasos(t).length?`<div class="scroll"><table><thead><tr><th>Proceso</th>${E.map(c=>`<th>${tono(c.nombre)}${esc(c.nombre)}<br><span class="soft">${num(n(c.cantidad))}</span></th>`).join('')}</tr></thead><tbody>${pasos(t).map(p=>`<tr><th>${esc(p.nombre)}${n(p.precio)?`<br><span class="soft">${plata(n(p.precio))}</span>`:''}${quienes(t,p)}</th>${E.map(c=>{const m=marcada(t,c.id,p.id);return`<td><button role="checkbox" aria-checked="${m}" aria-label="${esc(p.nombre+', '+c.nombre)}" data-a="marca" data-id="${i}" data-k="${esc(c.id+'_'+p.id)}">${m?'✓':''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div>${suman(pasos(t),'precio')?`<p class="soft" style="margin-top:10px">Los procesos suman ${plata(suman(pasos(t),'precio'))} por prenda${n(t.precio)?` y a ti te pagan ${plata(n(t.precio))}`:''}.</p>`:''}<button class="wide" data-a="repartir" data-id="${i}">Repartir a trabajadoras</button>`
   :`<p>Escoge la hoja para esta tanda, o crea una nueva.</p>${hojas().map(h=>`<button class="wide" data-a="ponhoja" data-id="${i}" data-k="${esc(h.id)}">${esc(h.nombre)}</button>`).join('')}<button class="wide" data-a="hojapara" data-id="${i}">Crear hoja nueva</button>`;
   const nb=$('hoja').querySelector('.scroll');if(nb)nb.scrollLeft=x}
 // Lunes a sábado mientras no se escojan otros días.
@@ -270,16 +331,16 @@ function pinta(){
   $('listas').innerHTML=ent.length?'<h2>Entregadas</h2>'+ent.map(t=>`<button class="item" data-a="verent" data-id="${esc(t.id)}"><span><b>${esc(titulo(t))}</b><span class="soft">${esc(fecha(t.entregada))}</span></span><span>${pl(n(t.entregadas),'prenda','prendas')}${perd(t)?`<br><span class="soft">${textoNov(t)}</span>`:''}</span></button>`).join(''):'';
   const te=ent.reduce((s,t)=>s+valor(t),0),tp=P.reduce((s,p)=>s+n(p.monto),0),x=te-tp,sin=ent.filter(t=>!n(t.precio)).length,cam=act.reduce((s,t)=>s+valor(t),0);
   $('debeT').textContent=x<0?'Te han pagado de más':'Te deben';$('debe').textContent=plata(x);
-  $('debeS').textContent=`Has ganado ${plata(te)} con lo entregado y te han pagado ${plata(tp)}.`+(cam?` Lo que está en la máquina vale ${plata(cam)}.`:'');
+  $('debeS').textContent=`Has ganado ${plata(te)} con lo entregado y te han pagado ${plata(tp)}.`+(cam?` Lo que está en la máquina vale ${plata(cam)}.`:'')+(deudaTotal()?` A las trabajadoras les debes ${plata(deudaTotal())}.`:'');
   $('aviso').textContent=sin?`${sin===1?'Hay 1 tanda entregada':'Hay '+sin+' tandas entregadas'} sin precio, así que falta sumarla${sin===1?'':'s'}.`:'';
   $('movs').innerHTML=[...ent.map(t=>({f:t.entregada,h:`<button class="item" data-a="editar" data-id="${esc(t.id)}"><span><b>${esc(titulo(t))}</b><span class="soft">Entrega, ${esc(fecha(t.entregada))}</span></span><span>${n(t.precio)?'+ '+plata(valor(t)):'<span class="red">Poner precio</span>'}</span></button>`})),...P.map(p=>({f:p.fecha,h:`<button class="item" data-a="editpago" data-id="${esc(p.id)}"><span><b>Pago recibido</b><span class="soft">${esc(fecha(p.fecha))}${p.nota?', '+esc(p.nota):''}</span></span><span>− ${plata(n(p.monto))}</span></button>`}))].sort((a,b)=>a.f<b.f?1:-1).map(m=>m.h).join('')||'<p class="soft">Aquí van quedando las entregas y los pagos.</p>';
   $('prendas').innerHTML=[...new Set(T.map(t=>String(t.prenda)))].map(p=>`<option value="${esc(p)}">`).join('');
-  document.querySelectorAll('main>section .main.wide[data-a=nueva],main .main.wide[data-a=pago],main [data-a=nuevahoja]').forEach(b=>b.disabled=!db);
+  document.querySelectorAll('main>section .main.wide[data-a=nueva],main .main.wide[data-a=pago],main [data-a=nuevahoja],main [data-a=nuevatrab]').forEach(b=>b.disabled=!db);
   $('hojas').innerHTML=hojas().map(tarjetaHoja).join('')||'<p class="soft" style="text-align:center;padding:26px 0">Crea una hoja por cada prenda que cosas. Después la escoges al anotar la tanda y vas marcando cada paso.</p>';
-  $('bcobro').hidden=!ent.length;if(abierto==='cobro')pintaCobro();if(abierto==='ins')verIns();if(abierto==='entrega')verRev();pintaMeta(act);pintaDatos();pintaHoja();
+  $('bcobro').hidden=!ent.length;if(abierto==='cobro')pintaCobro();if(abierto==='ins')verIns();if(abierto==='cuenta')verCuenta();pintaEquipo();if(abierto==='entrega')verRev();pintaMeta(act);pintaDatos();pintaHoja();
   if(fk)[...document.querySelectorAll('main [data-a],#hoja [data-a]')].find(b=>b.dataset.a===fk[0]&&b.dataset.id===fk[1]&&b.dataset.k===fk[2])?.focus({preventScroll:true});
 }
-const campos=d=>[...$('d-'+d).querySelectorAll('input[id],textarea[id],#d-nov select')].filter(e=>e.id!=='c-txt');
+const campos=d=>[...$('d-'+d).querySelectorAll('input[id],textarea[id],#d-nov select,#d-asig select')].filter(e=>e.id!=='c-txt');
 function abrir(d,id,v){edit=id;abierto=d;if(d==='nov')$('n-color').innerHTML=cols(uno('tandas',id)||{}).map(c=>`<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('');for(const e of campos(d)){e.value=v[e.id]??''}
   if(d==='tanda'){$('t-h').textContent=id?'Editar tanda':'Tanda nueva';$('t-borrar').hidden=!id}
   if(d==='pago')$('p-borrar').hidden=!id;
@@ -287,7 +348,7 @@ function abrir(d,id,v){edit=id;abierto=d;if(d==='nov')$('n-color').innerHTML=col
   if(d==='tanda'){ponFilas(v.filas||[]);ponHojas(v.hoja)}
   if(d==='proc'){$('r-h').textContent=id?'Editar hoja':'Hoja nueva';$('r-borrar').hidden=!id;$('r-desde').hidden=!!id;ponCopias();ponPasos(v.pasos?.length?v.pasos:[{}])}
   if(d==='sumar'){const t=uno('tandas',id)||{},k=cols(t).find(c=>c.id===v['s-col']),X=tal(k).filter(x=>n(x.hechas)<utilT(t,k,x));$('s-talL').hidden=!X.length;$('s-talla').innerHTML=X.map(x=>`<option value="${esc(x.talla)}">${esc(x.talla)}, faltan ${num(utilT(t,k,x)-n(x.hechas))}</option>`).join('');const c=cols(uno('tandas',id)||{}).find(c=>c.id===v['s-col']);$('s-h').textContent=c?`${c.nombre}: hechas hoy`:'Prendas hechas hoy'}
-  if(d==='tanda')$('t-nums').open=['t-lote','t-ref','t-salida'].some(i=>$(i).value);if(d==='ins')verIns();if(d==='entrega')verRev();if(d==='nov')verNov();if(d==='cobro'){$('c-det').open=!$('c-de').value;pintaCobro()}
+  if(d==='asig')llenaAsig(v);if(d==='cuenta')verCuenta();if(d==='trab'){$('w1-h').textContent=id?'Editar trabajadora':'Trabajadora nueva';$('w-quitar').hidden=!id;$('w-quitar').textContent=uno('trabajadoras',id)?.inactiva?'Volvió a trabajar aquí':'Ya no trabaja aquí'}if(d==='abono')$('b-borrar').hidden=!id;if(d==='tanda')$('t-nums').open=['t-lote','t-ref','t-salida'].some(i=>$(i).value);if(d==='ins')verIns();if(d==='entrega')verRev();if(d==='nov')verNov();if(d==='cobro'){$('c-det').open=!$('c-de').value;pintaCobro()}
   $('d-'+d).showModal();alto();pintaHoja()}
 const cerrar=()=>$('d-'+abierto)?.close();
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))abierto=null}));
@@ -331,7 +392,7 @@ function leer(txt){
 }
 function mostrar(txt){
   $('d-res').hidden=false;
-  try{traida=leer(txt);const k=c=>Object.keys(traida[c]).length;$('d-resT').textContent=`La copia trae ${pl(k('tandas'),'tanda','tandas')}, ${pl(k('hojas'),'hoja','hojas')} de procesos y ${pl(k('pagos'),'pago','pagos')}.`;$('d-resB').hidden=false}
+  try{traida=leer(txt);const k=c=>Object.keys(traida[c]).length;$('d-resT').textContent=`La copia trae ${pl(k('tandas'),'tanda','tandas')}, ${pl(k('hojas'),'hoja','hojas')} de procesos, ${pl(k('pagos'),'pago','pagos')} y ${pl(k('trabajadoras'),'trabajadora','trabajadoras')}.`;$('d-resB').hidden=false}
   catch(e){traida=null;$('d-resT').textContent='Esos datos no se pueden leer. Revisa que estén completos, desde el principio hasta el final.';$('d-resB').hidden=true}
   $('d-res').scrollIntoView({block:'nearest'});
 }
@@ -389,6 +450,17 @@ $('c-det').addEventListener('change',()=>guardar('ajustes/cobro',{de:$('c-de').v
 function ponLetra(k,g){document.documentElement.style.setProperty('--z',k);document.documentElement.classList.toggle('xl',k>1.3);document.querySelectorAll('[data-a=letra]').forEach(b=>b.setAttribute('aria-checked',Number(b.dataset.k)===k));if(g)try{localStorage.setItem('letra',k)}catch(e){}}
 {let k;try{k=Number(localStorage.getItem('letra'))}catch(e){}ponLetra([1,1.15,1.35].includes(k)?k:1.15)}
 const acc={
+  nuevatrab(){luego=null;abrir('trab',null,{})},
+  edittrab(id){const w=uno('trabajadoras',id);luego=null;if(w)abrir('trab',id,{'w-nombre':w.nombre,'w-nota':w.nota})},
+  quitatrab(){const w=uno('trabajadoras',edit);cerrar();if(!w)return;guardar('trabajadoras/'+w.id,{inactiva:!w.inactiva});aviso(w.inactiva?'Volvió a la lista':deuda(w.id)>0?`Quedó aparte. Todavía le debes ${plata(deuda(w.id))}`:'Quedó aparte, con su cuenta guardada',()=>guardar('trabajadoras/'+w.id,{inactiva:!!w.inactiva}))},
+  asignar(id){abrir('asig',null,{'a-trab':id})},
+  repartir(id){cerrar();const w=equipo().filter(w=>!w.inactiva);if(w.length)abrir('asig',null,{'a-trab':w[0].id,'a-tanda':id});else{luego=id;abrir('trab',null,{})}},
+  editasig(id){const x=uno('trabajos',id);if(!x)return;cerrar();abrir('asig',id,{'a-trab':x.trab,'a-tanda':x.tanda,'a-paso':x.paso,'a-otro':x.paso?'':x.proceso,'a-color':x.color,'a-cant':num(n(x.cantidad)),'a-precio':n(x.precio)?num(x.precio):'','a-hechas':n(x.hechas)})},
+  avance(id){const x=uno('trabajos',id);if(!x)return;abrir('avance',id,{});$('v-info').textContent=`${uno('trabajadoras',x.trab)?.nombre||''}: ${x.proceso}, lleva ${num(n(x.hechas))} de ${num(n(x.cantidad))}`},
+  terminotodo(){const x=uno('trabajos',edit);if(x)avanza(x,n(x.cantidad)-n(x.hechas))},
+  pagarle(id){const d=deuda(id);trabAbono=id;abrir('abono',null,{'b-monto':d>0?num(d):'','b-fecha':hoy()});$('b-info').innerHTML=saldo(d)},
+  editabono(id){const x=uno('abonos',id);if(!x)return;cerrar();trabAbono=x.trab;abrir('abono',id,{'b-monto':num(n(x.monto)),'b-fecha':x.fecha,'b-nota':x.nota});$('b-info').innerHTML=saldo(deuda(x.trab))},
+  cuenta(id){abrir('cuenta',id,{})},
   insumos(id){abrir('ins',id,{})},
   estadoins(_,b){const t=uno('tandas',edit);if(t)guardar('tandas/'+t.id,{insumos:ins(t).map(x=>x.id===b.dataset.k?{...x,estado:x.estado===b.dataset.e?'':b.dataset.e}:x)})},
   quitains(_,b){const t=uno('tandas',edit);if(t)guardar('tandas/'+t.id,{insumos:ins(t).filter(x=>x.id!==b.dataset.k)})},
@@ -439,14 +511,14 @@ const acc={
   pago(){abrir('pago',null,{'p-fecha':hoy()})},
   editpago(id){const p=uno('pagos',id);if(p)abrir('pago',id,{'p-monto':num(n(p.monto)),'p-fecha':p.fecha,'p-nota':p.nota})},
   cerrar,
-  borrar(){const c={pago:'pagos',proc:'hojas'}[abierto]||'tandas',id=edit,x=uno(c,id);cerrar();if(!x)return;delete x.id;if(c==='hojas')all('tandas').filter(t=>t.hojaId===id).forEach(t=>guardar('tandas/'+t.id,{pasos:lista(x)}));guardar(c+'/'+id,null,'del');aviso({pagos:'Pago borrado',tandas:'Tanda borrada',hojas:'Hoja borrada. Las tandas que la usan conservan sus pasos'}[c],()=>guardar(c+'/'+id,x,'set'))}
+  borrar(){const c={pago:'pagos',proc:'hojas',asig:'trabajos',abono:'abonos'}[abierto]||'tandas',id=edit,x=uno(c,id);cerrar();if(!x)return;delete x.id;if(c==='hojas')all('tandas').filter(t=>t.hojaId===id).forEach(t=>guardar('tandas/'+t.id,{pasos:lista(x)}));guardar(c+'/'+id,null,'del');aviso({trabajos:'Trabajo borrado',abonos:'Pago borrado',pagos:'Pago borrado',tandas:'Tanda borrada',hojas:'Hoja borrada. Las tandas que la usan conservan sus pasos'}[c],()=>guardar(c+'/'+id,x,'set'))}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)acc[b.dataset.a](b.dataset.id,b)});
 $('undo').onclick=()=>{undoFn?.();$('toast').hidden=true};
 const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const pide=(i,m)=>{const e=typeof i==='string'?$(i):i;e.setCustomValidity(m);e.reportValidity();e.addEventListener('input',()=>e.setCustomValidity(''),{once:true})};
 $('t-prenda').addEventListener('change',()=>{if(edit)return;const A=all('tandas').filter(t=>t.prenda===$('t-prenda').value).sort((x,y)=>x.creada<y.creada?1:-1),a=A.find(t=>n(t.precio)),x=limpio($('t-prenda').value),b=A.map(t=>uno('hojas',t.hojaId)).find(Boolean)||hojas().filter(h=>x&&(' '+x+' ').includes(' '+limpio(h.nombre)+' ')).sort((p,q)=>q.nombre.length-p.nombre.length)[0];if(a&&!$('t-precio').value)$('t-precio').value=num(a.precio);if(b&&!$('t-hoja').value)$('t-hoja').value=b.id});
-for(const i of['t-precio','p-monto'])$(i).addEventListener('input',e=>{const v=dig(e.target.value);e.target.value=v?num(v):''});
+for(const i of['t-precio','p-monto','a-precio','b-monto'])$(i).addEventListener('input',e=>{const v=dig(e.target.value);e.target.value=v?num(v):''});
 $('d-tanda').querySelector('form').onsubmit=e=>{e.preventDefault();$('t-tallas').dispatchEvent(new Event('change'));const F=leeFilas(),c=F.length?F.reduce((a,x)=>a+x.cantidad,0):dig($('t-cantidad').value),h=F.length?F.reduce((a,x)=>a+x.hechas,0):dig($('t-hechas').value),p=$('t-prenda').value.trim();
   if(!p)return pide('t-prenda','Escribe qué prenda es');for(const[k,x]of F.entries()){const I=document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input'),J=3;if(!x.nombre)return pide(I[0],'Escribe el color');if(!x.cantidad)return pide(I[x.tallas.length?J:1],'Escribe cuántas llegaron');const m=x.tallas.findIndex(y=>y.hechas>y.cantidad);if(m>=0)return pide(I[J+m*2+1],'Son más de las que llegaron');if(x.hechas>x.cantidad)return pide(I[2],'Son más de las que llegaron')}
   const vieja=uno('tandas',edit)||{},N=nov(vieja).map(x=>F.length?x.color?x:{...x,color:F[0].id}:{...x,color:''}).filter(x=>!F.length||F.some(f=>f.id===x.color)).map(x=>{const T=tal(F.find(f=>f.id===x.color));return{...x,talla:!T.length?'':T.some(y=>y.talla===x.talla)?x.talla:(T.find(y=>y.cantidad>=n(x.cantidad))||T[0]).talla}}),tv={cantidad:c,novedades:N};
@@ -458,6 +530,21 @@ $('d-tanda').querySelector('form').onsubmit=e=>{e.preventDefault();$('t-tallas')
   if(edit)guardar('tandas/'+edit,d);else guardar('tandas/'+nid(),{...d,entregada:'',entregadas:0,dias:{},marcas:{},creada:Date.now()},'set');cerrar()};
 $('d-sumar').querySelector('form').onsubmit=e=>{e.preventDefault();const id=edit,t=uno('tandas',id),k=dig($('s-cant').value);if(!t)return cerrar();const c=cols(t).find(c=>c.id===$('s-col').value),x=tal(c).find(x=>x.talla===$('s-talla').value),f=x?utilT(t,c,x)-n(x.hechas):util(t,c)-n((c||t).hechas);
   if(!k)return pide('s-cant','Escribe cuántas hiciste');if(k>f)return pide('s-cant','Solo faltan '+num(f));const des=suma(id,k,$('s-col').value,null,x?.talla);cerrar();aviso(pl(k,'prenda sumada','prendas sumadas'),des)};
+function avanza(x,k){const h=n(x.hechas);guardar('trabajos/'+x.id,{hechas:h+k});cerrar();aviso(`${pl(k,'prenda sumada','prendas sumadas')}${n(x.precio)?', '+plata(k*n(x.precio)):''}`,()=>guardar('trabajos/'+x.id,{hechas:h}))}
+$('d-avance').querySelector('form').onsubmit=e=>{e.preventDefault();const x=uno('trabajos',edit),k=dig($('v-cant').value);if(!x)return cerrar();const f=n(x.cantidad)-n(x.hechas);
+  if(!k)return pide('v-cant','Escribe cuántas hizo');if(k>f)return pide('v-cant','Solo le faltan '+num(f));avanza(x,k)};
+$('d-trab').querySelector('form').onsubmit=e=>{e.preventDefault();const x=$('w-nombre').value.trim();if(!x)return pide('w-nombre','Escribe el nombre');if(equipo().some(w=>w.id!==edit&&limpio(w.nombre)===limpio(x)))return pide('w-nombre','Ya hay una trabajadora con ese nombre');
+  const id=edit||nid(),d={nombre:x,nota:$('w-nota').value.trim()},l=luego;if(edit)guardar('trabajadoras/'+id,d);else guardar('trabajadoras/'+id,{...d,inactiva:false,creada:Date.now()},'set');cerrar();luego=null;if(l&&uno('tandas',l))abrir('asig',null,{'a-trab':id,'a-tanda':l})};
+$('d-asig').querySelector('form').onsubmit=e=>{e.preventDefault();const x=uno('trabajos',edit),t=uno('tandas',$('a-tanda').value),k=$('a-paso').value,p=t&&pasos(t).find(p=>p.id===k),c=t&&cols(t).find(c=>c.id===$('a-color').value),w=$('a-trab').value,q=dig($('a-cant').value),h=x?dig($('a-hechas').value):0,v=dig($('a-precio').value),pr=p?p.nombre:k&&x?x.proceso:$('a-otro').value.trim();
+  if(!w)return pide('a-trab','Escoge a quién');if(!pr)return pide('a-otro','Escribe el proceso');if(!q)return pide('a-cant','Escribe cuántas le tocan');
+  if(p){const l=libres(t,k,c?.id||'',edit);if(q>l&&q>n(x?.paso===k?x.cantidad:0))return pide('a-cant',l?'Solo quedan '+num(l)+' sin repartir':'Ya están todas repartidas')}
+  if(h>q)return pide('a-hechas','Son más de las que le tocan');
+  const mismaT=x&&x.tanda===$('a-tanda').value,d={trab:w,tanda:$('a-tanda').value,tandaNombre:t?titulo(t):mismaT?x.tandaNombre:'',paso:k,proceso:pr,color:c?c.id:mismaT&&!t?x.color:'',colorNombre:c?c.nombre:mismaT&&!t?x.colorNombre:'',cantidad:q,hechas:h,precio:v};
+  if(edit)guardar('trabajos/'+edit,d);else guardar('trabajos/'+nid(),{...d,fecha:hoy(),creado:Date.now()},'set');
+  if(p&&v&&!n(p.precio)){const L=pasos(t).map(y=>y.id===k?{...y,precio:v}:y),H=uno('hojas',t.hojaId);guardar(H?'hojas/'+H.id:'tandas/'+t.id,{pasos:L})}
+  cerrar();aviso('Trabajo guardado')};
+$('d-abono').querySelector('form').onsubmit=e=>{e.preventDefault();const m=dig($('b-monto').value);if(!m)return pide('b-monto','Escribe cuánto le pagas');const d={trab:trabAbono,monto:m,fecha:$('b-fecha').value,nota:$('b-nota').value.trim()};
+  if(edit)guardar('abonos/'+edit,d);else guardar('abonos/'+nid(),{...d,creado:Date.now()},'set');cerrar();aviso('Pago guardado')};
 $('d-proc').querySelector('form').onsubmit=e=>{e.preventDefault();const L=leePasos().filter(p=>p.nombre),x=$('r-nombre').value.trim();
   if(!x)return pide('r-nombre','Escribe la prenda');if(hojas().some(h=>h.id!==edit&&limpio(h.nombre)===limpio(x)))return pide('r-nombre','Ya hay una hoja con ese nombre');
   if(!L.length)return pide($('lpasos').querySelector('textarea'),'Escribe al menos un paso');
@@ -468,16 +555,16 @@ $('d-entrega').querySelector('form').onsubmit=e=>{e.preventDefault();const id=ed
   const nueva=!t.entregada;guardar('tandas/'+id,{entregada:$('e-fecha').value,entregadas:k});cerrar();if(nueva)abreCobro(id);else aviso('Entrega guardada')};
 $('d-pago').querySelector('form').onsubmit=e=>{e.preventDefault();const m=dig($('p-monto').value);if(!m)return pide('p-monto','Escribe cuánto te pagaron');
   const d={monto:m,fecha:$('p-fecha').value,nota:$('p-nota').value.trim()};if(edit)guardar('pagos/'+edit,d);else guardar('pagos/'+nid(),{...d,creado:Date.now()},'set');cerrar()};
-function ruta(){const p={'#plata':'plata','#procesos':'procesos','#datos':'datos'}[location.hash]||'tandas';for(const s of['tandas','plata','procesos','datos'])$('v-'+s).hidden=s!==p;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('main').scrollTop=0}
+function ruta(){const p={'#plata':'plata','#procesos':'procesos','#datos':'datos','#equipo':'equipo'}[location.hash]||'tandas';for(const s of['tandas','plata','procesos','datos','equipo'])$('v-'+s).hidden=s!==p;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('main').scrollTop=0}
 addEventListener('hashchange',ruta);ruta();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pinta()});
 const hot=window.claude?.hot;
-hot?.snapshot(()=>abierto?{d:abierto,id:edit,v:Object.fromEntries(campos(abierto).map(e=>[e.id,e.value]).concat([['filas',leeFilas()],['hoja',$('t-hoja').value],['pasos',leePasos()]])),pt:paraTanda}:{});
-let previo=null;const reabrir=()=>{if(previo?.d&&db&&listo()){const p=previo;previo=null;paraTanda=p.pt||null;abrir(p.d,p.id,p.v)}};
+hot?.snapshot(()=>abierto?{d:abierto,id:edit,v:Object.fromEntries(campos(abierto).map(e=>[e.id,e.value]).concat([['filas',leeFilas()],['hoja',$('t-hoja').value],['pasos',leePasos()]])),pt:paraTanda,ta:trabAbono,lu:luego}:{});
+let previo=null;const reabrir=()=>{if(previo?.d&&db&&listo()){const p=previo;previo=null;paraTanda=p.pt||null;trabAbono=p.ta||null;luego=p.lu||null;abrir(p.d,p.id,p.v)}};
 hot?.ready?.(d=>{previo=d;reabrir()});
 const falla=m=>{if(!listo())$('resumen').textContent=m};
 (async()=>{
-  const tm=setTimeout(()=>falla('Está tardando en abrir. Revisa el internet.'),10000);
+  const tm=setTimeout(()=>falla(local?'Está tardando en abrir. Cierra las otras ventanas de la app y vuelve a abrirla.':'Está tardando en abrir. Revisa el internet.'),10000);
   try{db=local?await window.almacen():await window.claude?.use?.('db')||null}catch(e){}
   if(!db){clearTimeout(tm);return falla(local?'El celular no dejó abrir los datos. Cierra la app y vuelve a abrirla.':'No se pudo abrir el cuaderno. Entra con tu cuenta de Claude y vuelve a abrir el link.')}
   for(const c of COL)db.collection(c).onSnapshot(s=>{

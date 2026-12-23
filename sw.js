@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que abra sin internet. Los datos no pasan por aquí.
-const VERSION = 'tandas-c8a1767e25';
+const VERSION = 'tandas-4a90f40037';
 const ARCHIVOS = ['./', 'almacen.js', 'manifest.webmanifest', 'letra.woff2', 'iconos/192.png', 'iconos/512.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())
