@@ -46,4 +46,20 @@ window.almacen = async () => {
     collection: c => ({ onSnapshot(bien, mal) { oyentes[c] = { bien, mal }; emitir(c).catch(e => mal?.(e)); } })
   };
 };
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Busca versión nueva al abrir y al volver a la app. Si llega una, recarga sola cuando no se está escribiendo nada.
+if ('serviceWorker' in navigator) addEventListener('load', async () => {
+  const sw = navigator.serviceWorker;
+  let habia = !!sw.controller, pendiente = false;
+  const ocupada = () => document.querySelector('dialog[open]') || document.getElementById('d-pegar')?.value;
+  const recargar = () => { if (pendiente && !ocupada()) { pendiente = false; location.reload(); } };
+  sw.addEventListener('controllerchange', () => { if (habia) { pendiente = true; recargar(); } habia = true; });
+  try {
+    const reg = await sw.register('sw.js');
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      recargar();
+      reg.update().catch(() => {});
+    });
+  } catch (e) {}
+});

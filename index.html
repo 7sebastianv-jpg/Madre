@@ -55,7 +55,8 @@ label input,label textarea,label select{color:inherit;font:inherit;display:block
 #meta{margin-top:16px}#metaT{color:#fff;font-size:1.188rem;font-weight:600}#bdias{margin-top:14px;border-color:#b0668f}#semana{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}#semana button[aria-checked=true]{background:var(--tape);color:#2b0a20;border-color:#2b0a20}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px;text-align:center;min-width:78px;font-weight:500}th:first-child{text-align:start;min-width:124px;max-width:150px;overflow-wrap:anywhere;position:sticky;left:0;background:var(--card)}thead th{background:var(--card);vertical-align:bottom}td button{width:3rem;padding:0;font-size:1.5rem;line-height:1;background:var(--bg)}td button[aria-checked=true]{background:var(--tape);color:#2b0a20;border-color:#2b0a20}
 section>.in:last-child{padding-bottom:90px}
-.cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.cuenta button{min-height:4rem;font-size:1.4rem;padding:4px}.xl .paso{grid-template-columns:1.4rem 1fr 1fr 1fr}.xl .paso textarea{grid-column:2/-1}.xl .paso button:first-of-type{grid-column:2}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres button{padding:6px 4px;display:block;text-align:center;margin:0}[aria-checked=true].op{background:var(--tape);color:#2b0a20;border-color:#2b0a20}a.wide{display:grid;place-items:center;text-align:center;min-height:3rem;border-radius:12px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--onbtn)}summary{font-weight:600;padding:12px 0;cursor:pointer}#c-txt{line-height:1.4}.op{display:flex;justify-content:space-between;gap:10px;width:100%;margin-bottom:8px;text-align:start}
+.cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.cuenta button{min-height:4rem;font-size:1.4rem;padding:4px}.xl .two{grid-template-columns:minmax(0,1fr);gap:0}.xl .paso{grid-template-columns:1.4rem 1fr 1fr 1fr}.xl .paso textarea{grid-column:2/-1}.xl .paso button:first-of-type{grid-column:2}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres button{padding:6px 4px;display:block;text-align:center;margin:0}[aria-checked=true].op,[aria-checked=true].op1{background:var(--tape);color:#2b0a20;border-color:#2b0a20}a.wide{display:grid;place-items:center;text-align:center;min-height:3rem;border-radius:12px;font-weight:600;text-decoration:none;background:var(--btn);color:var(--onbtn)}summary{font-weight:600;padding:12px 0;cursor:pointer}#c-txt{line-height:1.4}.op{display:flex;justify-content:space-between;gap:10px;width:100%;margin-bottom:8px;text-align:start}
+.con .uno{display:none}.fila>button{grid-column:3}.con>input{grid-column:1/3}.tt{grid-column:1/-1;display:grid;grid-template-columns:minmax(3.4rem,auto) 1fr 1fr;gap:8px;align-items:center}.tt:empty{display:none}.tt b{font-weight:600}.tt input{width:100%;min-height:3rem;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}.tt button{grid-column:1/-1}.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.ins{border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.ins .row{margin-top:8px}[aria-checked=true].falta{background:var(--red);color:var(--bg);border-color:var(--red)}.tallas{font-size:.95rem;padding-bottom:8px;margin-top:-4px}.tallas span{display:inline-block;margin-inline-end:14px;white-space:nowrap}
 #toast{position:fixed;inset:auto 14px 84px;margin:auto;max-width:460px;background:#2b0a20;color:#fff;border:1px solid #804466;border-radius:14px;padding:8px 10px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #toast button{border:0;color:var(--tape)}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -82,12 +83,14 @@ section>.in:last-child{padding-bottom:90px}
 <div id="toast" role="status" hidden><span id="toastT"></span><button id="undo">Deshacer</button></div>
 
 <dialog id="d-tanda" aria-labelledby="t-h"><form><h2 id="t-h">Tanda nueva</h2>
-<label>Prenda o referencia<input id="t-prenda" list="prendas" required maxlength="80" autocomplete="off"></label><datalist id="prendas"></datalist>
+<label>¿Qué prenda es?<input id="t-prenda" list="prendas" required maxlength="80" autocomplete="off"></label><datalist id="prendas"></datalist>
+<label>Tallas, si las piden separadas<input id="t-tallas" maxlength="120" autocomplete="off" placeholder="S, M, L o 6/8, 10/12"></label>
 <div class="two" id="t-tot"><label>¿Cuántas llegaron?<input id="t-cantidad" inputmode="numeric"></label><label>¿Cuántas hechas?<input id="t-hechas" inputmode="numeric"></label></div>
 <div id="filas"></div><p id="t-suma" class="soft"></p><button type="button" class="wide" data-a="color" style="margin:0 0 16px">Agregar un color</button>
 <div class="two"><label>Llegó el<input id="t-llegada" type="date" required></label><label>Se entrega el<input id="t-entrega" type="date"></label></div>
 <label>¿Cuánto pagan por prenda?<input id="t-precio" inputmode="numeric" placeholder="Se puede dejar para después"></label>
 <label>Hoja de procesos<select id="t-hoja"></select></label>
+<details id="t-nums"><summary>Lote, referencia y salida</summary><div class="two"><label>Lote<input id="t-lote" maxlength="30" autocomplete="off"></label><label>Referencia<input id="t-ref" maxlength="30" autocomplete="off"></label></div><label>Número de salida<input id="t-salida" maxlength="30" autocomplete="off"></label></details>
 <label>Nota<textarea id="t-nota" rows="2" maxlength="400"></textarea></label>
 <div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><button type="button" class="wide red" id="t-borrar" data-a="borrar">Borrar tanda</button></form></dialog>
 
@@ -101,6 +104,7 @@ section>.in:last-child{padding-bottom:90px}
 <dialog id="d-nov" aria-labelledby="n-h"><form><h2 id="n-h">Dañadas o faltantes</h2><div id="n-lista"></div>
 <label>¿Qué pasó?<select id="n-tipo"><option value="falto">Faltaron al llegar</option><option value="danada">Se dañaron</option></select></label>
 <label id="n-colL">¿De qué color?<select id="n-color"></select></label>
+<label id="n-talL">¿De qué talla?<select id="n-talla"></select></label>
 <label>¿Cuántas?<input id="n-cant" inputmode="numeric" required></label>
 <div id="n-dan"><label>¿Ya las habías contado como hechas?<select id="n-cont"><option value="no">No</option><option value="si">Sí</option></select></label>
 <label>¿La empresa te las paga?<select id="n-paga"><option value="no">No</option><option value="si">Sí</option></select></label></div>
@@ -111,16 +115,19 @@ section>.in:last-child{padding-bottom:90px}
 <label>Así queda<textarea id="c-txt" rows="9" readonly></textarea></label>
 <button type="button" class="wide" id="c-copiar" data-a="copiacobro">Copiar</button><a class="wide" id="c-wa" target="_blank" rel="noopener">Abrir en WhatsApp</a><button type="button" class="wide" data-a="cerrar">Listo</button></dialog>
 
+<dialog id="d-ins" aria-labelledby="i-h"><h2 id="i-h">Insumos</h2><p id="i-plazo" class="soft"></p><div id="i-lista"></div>
+<form style="margin-top:16px"><label>Insumo<input id="i-nombre" maxlength="80" autocomplete="off" placeholder="Elástico, bolsas, etiquetas…"></label><label>¿Cuánto debe llegar?<input id="i-cant" maxlength="40" autocomplete="off" placeholder="100 unidades"></label><button class="wide">Agregar insumo</button></form><button type="button" class="main wide" data-a="cerrar">Listo</button></dialog>
+
 <dialog id="d-dias" aria-labelledby="w-h"><h2 id="w-h">Días de trabajo</h2><p>Marca los días que coses. El mínimo se reparte solo entre esos días.</p><div id="semana"><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="1">Lunes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="2">Martes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="3">Miércoles</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="4">Jueves</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="5">Viernes</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="6">Sábado</button><button type="button" role="checkbox" aria-checked="false" data-a="dia" data-k="0">Domingo</button></div><div class="row"><button type="button" data-a="cerrar" class="main">Listo</button></div></dialog>
 
 <dialog id="d-hoja" aria-labelledby="h-h"><h2 id="h-h">Hoja de procesos</h2><div id="hoja"></div><div class="row"><button type="button" data-a="cerrar" class="main">Listo</button></div></dialog>
 
 <dialog id="d-sumar" aria-labelledby="s-h"><form><h2 id="s-h">Prendas hechas hoy</h2>
-<label>¿Cuántas hiciste? Se suman a las que ya van<input id="s-cant" inputmode="numeric" required></label><input type="hidden" id="s-col">
+<label>¿Cuántas hiciste? Se suman a las que ya van<input id="s-cant" inputmode="numeric" required></label><label id="s-talL">¿De qué talla?<select id="s-talla"></select></label><input type="hidden" id="s-col">
 <div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Sumar</button></div></form></dialog>
 
 <dialog id="d-entrega" aria-labelledby="e-h"><form><h2 id="e-h">Entregar tanda</h2>
-<label>¿Cuántas prendas entregas?<input id="e-cant" inputmode="numeric" required></label><label>¿Qué día?<input id="e-fecha" type="date" required></label>
+<label>¿Cuántas prendas entregas?<input id="e-cant" inputmode="numeric" required></label><label>¿Qué día?<input id="e-fecha" type="date" required></label><div id="e-rev"><p style="font-weight:500;margin-bottom:8px">Revisa antes de entregar</p><div id="e-lista"></div></div>
 <div class="row"><button type="button" data-a="cerrar">Cancelar</button><button class="main">Guardar</button></div><div id="e-mas"><button type="button" class="wide" data-a="cobrode">Cuenta de cobro</button><button type="button" class="wide" data-a="novde">Dañadas o faltantes</button></div><button type="button" class="wide" id="e-volver" data-a="volver">Todavía no la entregué</button></form></dialog>
 
 <dialog id="d-pago" aria-labelledby="p-h"><form><h2 id="p-h">Pago recibido</h2>
@@ -142,6 +149,11 @@ const uno=(c,id)=>all(c).find(x=>x.id===id);
 // Novedades: prendas que faltaron o se dañaron. No se cosen ni se entregan; las dañadas se cobran solo si la empresa las paga.
 const nov=t=>Array.isArray(t.novedades)?t.novedades:[],cuantas=L=>L.reduce((a,x)=>a+n(x.cantidad),0);
 const perd=(t,cid)=>cuantas(nov(t).filter(x=>cid===undefined||x.color===cid));
+// Un color puede traer tallas: [{talla,cantidad,hechas}]. Sus totales son la suma de ellas.
+const tal=c=>Array.isArray(c?.tallas)?c.tallas:[],suman=(L,k)=>L.reduce((a,x)=>a+n(x[k]),0);
+const utilT=(t,c,x)=>Math.max(0,n(x.cantidad)-cuantas(nov(t).filter(y=>y.color===c.id&&y.talla===x.talla)));
+const titulo=t=>t.prenda+(t.lote?', lote '+t.lote:'');
+const numeros=t=>[t.lote&&'Lote '+t.lote,t.referencia&&'referencia '+t.referencia,t.salida&&'salida '+t.salida].filter(Boolean).join(', ').replace(/^./,x=>x.toUpperCase());
 const util=(t,c)=>Math.max(0,c?n(c.cantidad)-perd(t,c.id):n(t.cantidad)-perd(t));
 const pagadas=t=>cuantas(nov(t).filter(x=>x.tipo==='danada'&&x.paga));
 const textoNov=t=>{const d=cuantas(nov(t).filter(x=>x.tipo==='danada')),f=cuantas(nov(t).filter(x=>x.tipo!=='danada'));return[d?pl(d,'dañada','dañadas'):'',f?pl(f,'faltante','faltantes'):''].filter(Boolean).join(' y ')};
@@ -162,8 +174,8 @@ async function correr(p,v){
   pinta();
 }
 function aviso(t,f){$('toastT').textContent=t;undoFn=f||null;$('undo').hidden=!f;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
-const TONOS={negro:'#151515',blanco:'#fff',beige:'#dfc9a8',crema:'#f5e9cf',marfil:'#f6efdc',piel:'#dba98a',nude:'#dba98a',cafe:'#6b432b',rojo:'#cf1f2e',vino:'#701a30',vinotinto:'#701a30',rosa:'#f59cba',rosado:'#f59cba',rosada:'#f59cba',fucsia:'#dc1f80',palo:'#cf9295',azul:'#2759c4',celeste:'#8cc8ec',turquesa:'#1fb5b5',verde:'#2f8d4e',gris:'#8e9095',morado:'#6c3796',lila:'#bb9bdb',amarillo:'#f7cf2c',naranja:'#ef7a26'};
-const tono=c=>{const w=String(c).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/).find(x=>Object.hasOwn(TONOS,x));return w?`<i class="dot" style="background:${TONOS[w]}"></i>`:''};
+const TONOS={negro:'#151515',blanco:'#fff',beige:'#dfc9a8',crema:'#f5e9cf',marfil:'#f6efdc',piel:'#dba98a',nude:'#dba98a',cafe:'#6b432b',rojo:'#cf1f2e',vino:'#701a30',vinotinto:'#701a30',rosa:'#f59cba',rosado:'#f59cba',rosada:'#f59cba',fucsia:'#dc1f80',palo:'#cf9295',azul:'#2759c4',celeste:'#8cc8ec',turquesa:'#1fb5b5',verde:'#2f8d4e',gris:'#8e9095',morado:'#6c3796',lila:'#bb9bdb',amarillo:'#f7cf2c',naranja:'#ef7a26',coral:'#f7735c',menta:'#9adfc4'};
+const tono=c=>{const w=String(c).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/).flatMap(x=>[x,x.replace(/s$/,''),x.replace(/as?$/,'o'),x.replace(/es$/,'')]).find(x=>Object.hasOwn(TONOS,x));return w?`<i class="dot" style="background:${TONOS[w]}"></i>`:''};
 const cols=t=>Array.isArray(t.colores)?t.colores:[],lista=x=>Array.isArray(x?.pasos)?x.pasos:[];
 // Una tanda sigue su hoja aunque se edite; t.pasos es la copia que queda si la hoja se borra.
 const pasos=t=>lista((t.hojaId&&uno('hojas',t.hojaId))||t);
@@ -222,16 +234,32 @@ function plazo(t){
   const d=dias(t.entrega),cu=d<0?`Atrasada ${pl(-d,'día','días')}`:d===0?'Se entrega hoy':d===1?'Se entrega mañana':`Se entrega en ${d} días`;
   return`<p class="${d<2?'red':''}">${cu}, ${esc(fecha(t.entrega))}</p>`+textoMin(t);
 }
+const ins=t=>Array.isArray(t.insumos)?t.insumos:[];
+// Dos días desde que llegó la tanda para reclamar insumos.
+const limiteIns=t=>okF(t.llegada)?hoy(new Date(...t.llegada.split('-').map((x,i)=>Number(x)-(i===1?1:0)+(i===2?2:0)))):'';
+function avisoIns(t){const L=ins(t),f=L.filter(x=>x.estado==='falta'),p=L.some(x=>!x.estado),l=limiteIns(t);
+  return(f.length?`<p class="red">Falta por llegar: ${esc(f.map(x=>x.nombre).join(', '))}</p>`:'')+(p?l&&dias(l)<0?'<p class="red">Pasaron 48 horas y hay insumos sin revisar</p>':`<p>Revisa los insumos${l?', plazo '+esc(fecha(l)):''}</p>`:'')}
+function verIns(){const t=uno('tandas',edit);if(!t)return;const l=limiteIns(t),L=ins(t),f=document.activeElement,k=f?.closest('#i-lista')&&[f.dataset.a,f.dataset.k,f.dataset.e];
+  $('i-plazo').textContent=l?`Si algo no llegó completo, avisa en las primeras 48 horas, hasta el ${fecha(l)}.`:'';
+  const otra=all('tandas').filter(x=>x.id!==t.id&&ins(x).length).sort((a,b)=>b.creada-a.creada)[0];
+  $('i-lista').innerHTML=L.map(x=>{const b=(e,l,c)=>`<button type="button" role="radio" class="${c}" aria-checked="${x.estado===e}" data-a="estadoins" data-k="${esc(x.id)}" data-e="${e}">${l}</button>`;return`<div class="ins"><b>${esc(x.nombre)}</b>${x.cantidad?`<br><span class="soft">${esc(x.cantidad)}</span>`:''}<div class="row">${b('ok','Completo','op1')}${b('falta','Falta','falta')}<button type="button" data-a="quitains" data-k="${esc(x.id)}" aria-label="Quitar ${esc(x.nombre)}">×</button></div></div>`}).join('')||(otra?`<button type="button" class="wide" data-a="copiains" data-k="${esc(otra.id)}">Traer la lista de ${esc(titulo(otra))}</button>`:'');
+  if(k)[...$('i-lista').querySelectorAll('button')].find(b=>b.dataset.a===k[0]&&b.dataset.k===k[1]&&b.dataset.e===k[2])?.focus()}
+$('d-ins').querySelector('form').onsubmit=e=>{e.preventDefault();const t=uno('tandas',edit),x=$('i-nombre').value.trim();if(!t)return cerrar();if(!x)return pide('i-nombre','Escribe el insumo');
+  guardar('tandas/'+t.id,{insumos:[...ins(t),{id:nid(),nombre:x,cantidad:$('i-cant').value.trim(),estado:''}]});$('i-nombre').value=$('i-cant').value='';verIns();$('i-nombre').focus()};
+const REV=[['pulidas','Pulidas, sin hilos'],['etiqueta','Con etiqueta'],['empacadas','Empacadas'],['separadas','Separadas por color y talla'],['aparte','Las dañadas, aparte']];
+function verRev(){const t=uno('tandas',edit);if(!t)return;$('e-rev').hidden=!!t.entregada;const f=document.activeElement?.dataset?.a==='revisa'&&document.activeElement.dataset.k;
+  $('e-lista').innerHTML=REV.map(([k,l])=>{const y=!!t.revision?.[k];return`<button type="button" class="op" role="checkbox" aria-checked="${y}" data-a="revisa" data-k="${k}"><span>${l}</span><span>${y?'✓':''}</span></button>`}).join('');
+  if(f)$('e-lista').querySelector(`[data-k=${f}]`)?.focus()}
 function tarjeta(t){
   const c=util(t),h=n(t.hechas),f=Math.max(0,c-h),i=esc(t.id),b=(a,x,l,o='')=>`<button data-a="${a}" data-id="${i}" ${x} ${o}>${l}</button>`;
-  return`<article class="card"><div class="top"><div><h3>${esc(t.prenda)}</h3>${plazo(t)}</div>${b('editar','','Editar')}</div>
+  return`<article class="card"><div class="top"><div><h3>${esc(t.prenda)}</h3>${numeros(t)?`<p class="soft">${esc(numeros(t))}</p>`:''}${plazo(t)}${avisoIns(t)}</div>${b('editar','','Editar')}</div>
   <p class="count"><b>${num(h)}</b> de ${num(c)} hechas${n(t.dias?.[hoy()])?`, ${num(n(t.dias[hoy()]))} hoy`:''}</p><div class="tape" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="${c}" aria-valuenow="${h}"><i style="width:${c?Math.min(100,h/c*100):0}%"></i></div>
   ${perd(t)?`<p class="soft" style="margin-top:10px">Llegaron ${num(n(t.cantidad))}, con ${textoNov(t)}</p>`:''}
   ${t.nota?`<p class="soft" style="margin-top:10px;overflow-wrap:anywhere">${esc(t.nota)}</p>`:''}
-  ${cols(t).length?`<div class="cols">${cols(t).map(k=>`<div class="col"><p>${tono(k.nombre)}${esc(k.nombre)}</p><span class="q"><b>${num(n(k.hechas))}</b> de ${num(util(t,k))}</span>${b('sumar',`data-k="${esc(k.id)}" aria-label="Sumar ${esc(k.nombre)}"`,'Sumar',n(k.hechas)<util(t,k)?'':'disabled')}</div>`).join('')}</div>`
+  ${cols(t).length?`<div class="cols">${cols(t).map(k=>`<div class="col"><p>${tono(k.nombre)}${esc(k.nombre)}</p><span class="q"><b>${num(n(k.hechas))}</b> de ${num(util(t,k))}</span>${b('sumar',`data-k="${esc(k.id)}" aria-label="Sumar ${esc(k.nombre)}"`,'Sumar',n(k.hechas)<util(t,k)?'':'disabled')}</div>${tal(k).length?`<p class="soft tallas">${tal(k).map(x=>`<span>${esc(x.talla)}: ${num(n(x.hechas))} de ${num(utilT(t,k,x))}</span>`).join('')}</p>`:''}`).join('')}</div>`
   :`<div class="cuenta">${b('mas','data-k="-1" aria-label="Quitar una"','−1',h?'':'disabled')}${[1,12].map(k=>b('mas',`data-k="${k}"`,'+'+k,f?'':'disabled')).join('')}</div>${b('sumar','class="wide"','Otra cantidad',f?'':'disabled')}`}
   ${b('hoja','class="wide"','Hoja de procesos'+(pasos(t).length?` (${ejes(t).reduce((a,k)=>a+pasos(t).filter(p=>marcada(t,k.id,p.id)).length,0)} de ${ejes(t).length*pasos(t).length})`:''))}
-  ${b('novedad','class="wide"','Dañadas o faltantes'+(perd(t)?` (${num(perd(t))})`:''))}
+  <div class="par">${b('insumos','','Insumos'+(ins(t).length?` (${ins(t).filter(x=>x.estado==='ok').length} de ${ins(t).length})`:''))}${b('novedad','','Dañadas o faltantes'+(perd(t)?` (${num(perd(t))})`:''))}</div>
   ${b('entregar',`class="wide ${f?'':'main'}"`,f?`Entregar (faltan ${num(f)})`:'Entregar tanda')}</article>`;
 }
 const vacio=(t,a,l)=>`<div class="empty"><svg viewBox="0 0 260 150" aria-hidden="true"><path d="M150 118C190 150 238 128 214 92S150 60 178 34 236 26 246 12" fill="none" stroke="#c22e6d" stroke-width="4" stroke-linecap="round"/><ellipse cx="100" cy="132" rx="66" ry="10" fill="#2b0a20" opacity=".18"/><path d="M58 42h84v76H58z" fill="#d93a7c"/><path d="M116 42h26v76h-26z" fill="#a02067"/><path d="M58 56l84 8M58 70l84 8M58 84l84 8M58 98l84 8" stroke="#ff9dc0" stroke-width="3"/><rect x="46" y="24" width="108" height="20" rx="6" fill="#ffd21f"/><rect x="46" y="114" width="108" height="20" rx="6" fill="#ffd21f"/><path d="M120 24h28a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-28zM120 114h28a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-28z" fill="#e0ac00"/></svg><p>${t}</p></div>`;
@@ -242,16 +270,16 @@ function pinta(){
   const falta=act.reduce((s,t)=>s+Math.max(0,util(t)-n(t.hechas)),0);
   $('resumen').textContent=act.length?`${pl(act.length,'tanda','tandas')} en la máquina, ${falta===1?'falta 1 prenda':'faltan '+num(falta)+' prendas'}`:'No hay tandas en la máquina';
   $('activas').innerHTML=act.map(tarjeta).join('')||vacio(ent.length?'Todo está entregado. Cuando llegue otra tanda, anótala aquí.':'Cuando llegue una tanda, anótala aquí con la cantidad y la fecha de entrega.');
-  $('listas').innerHTML=ent.length?'<h2>Entregadas</h2>'+ent.map(t=>`<button class="item" data-a="verent" data-id="${esc(t.id)}"><span><b>${esc(t.prenda)}</b><span class="soft">${esc(fecha(t.entregada))}</span></span><span>${pl(n(t.entregadas),'prenda','prendas')}${perd(t)?`<br><span class="soft">${textoNov(t)}</span>`:''}</span></button>`).join(''):'';
+  $('listas').innerHTML=ent.length?'<h2>Entregadas</h2>'+ent.map(t=>`<button class="item" data-a="verent" data-id="${esc(t.id)}"><span><b>${esc(titulo(t))}</b><span class="soft">${esc(fecha(t.entregada))}</span></span><span>${pl(n(t.entregadas),'prenda','prendas')}${perd(t)?`<br><span class="soft">${textoNov(t)}</span>`:''}</span></button>`).join(''):'';
   const te=ent.reduce((s,t)=>s+valor(t),0),tp=P.reduce((s,p)=>s+n(p.monto),0),x=te-tp,sin=ent.filter(t=>!n(t.precio)).length,cam=act.reduce((s,t)=>s+valor(t),0);
   $('debeT').textContent=x<0?'Te han pagado de más':'Te deben';$('debe').textContent=plata(x);
   $('debeS').textContent=`Has ganado ${plata(te)} con lo entregado y te han pagado ${plata(tp)}.`+(cam?` Lo que está en la máquina vale ${plata(cam)}.`:'');
   $('aviso').textContent=sin?`${sin===1?'Hay 1 tanda entregada':'Hay '+sin+' tandas entregadas'} sin precio, así que falta sumarla${sin===1?'':'s'}.`:'';
-  $('movs').innerHTML=[...ent.map(t=>({f:t.entregada,h:`<button class="item" data-a="editar" data-id="${esc(t.id)}"><span><b>${esc(t.prenda)}</b><span class="soft">Entrega, ${esc(fecha(t.entregada))}</span></span><span>${n(t.precio)?'+ '+plata(valor(t)):'<span class="red">Poner precio</span>'}</span></button>`})),...P.map(p=>({f:p.fecha,h:`<button class="item" data-a="editpago" data-id="${esc(p.id)}"><span><b>Pago recibido</b><span class="soft">${esc(fecha(p.fecha))}${p.nota?', '+esc(p.nota):''}</span></span><span>− ${plata(n(p.monto))}</span></button>`}))].sort((a,b)=>a.f<b.f?1:-1).map(m=>m.h).join('')||'<p class="soft">Aquí van quedando las entregas y los pagos.</p>';
+  $('movs').innerHTML=[...ent.map(t=>({f:t.entregada,h:`<button class="item" data-a="editar" data-id="${esc(t.id)}"><span><b>${esc(titulo(t))}</b><span class="soft">Entrega, ${esc(fecha(t.entregada))}</span></span><span>${n(t.precio)?'+ '+plata(valor(t)):'<span class="red">Poner precio</span>'}</span></button>`})),...P.map(p=>({f:p.fecha,h:`<button class="item" data-a="editpago" data-id="${esc(p.id)}"><span><b>Pago recibido</b><span class="soft">${esc(fecha(p.fecha))}${p.nota?', '+esc(p.nota):''}</span></span><span>− ${plata(n(p.monto))}</span></button>`}))].sort((a,b)=>a.f<b.f?1:-1).map(m=>m.h).join('')||'<p class="soft">Aquí van quedando las entregas y los pagos.</p>';
   $('prendas').innerHTML=[...new Set(T.map(t=>String(t.prenda)))].map(p=>`<option value="${esc(p)}">`).join('');
   document.querySelectorAll('main>section .main.wide[data-a=nueva],main .main.wide[data-a=pago],main [data-a=nuevahoja]').forEach(b=>b.disabled=!db);
   $('hojas').innerHTML=hojas().map(tarjetaHoja).join('')||'<p class="soft" style="text-align:center;padding:26px 0">Crea una hoja por cada prenda que cosas. Después la escoges al anotar la tanda y vas marcando cada paso.</p>';
-  $('bcobro').hidden=!ent.length;if(abierto==='cobro')pintaCobro();pintaMeta(act);pintaDatos();pintaHoja();
+  $('bcobro').hidden=!ent.length;if(abierto==='cobro')pintaCobro();if(abierto==='ins')verIns();if(abierto==='entrega')verRev();pintaMeta(act);pintaDatos();pintaHoja();
   if(fk)[...document.querySelectorAll('main [data-a],#hoja [data-a]')].find(b=>b.dataset.a===fk[0]&&b.dataset.id===fk[1]&&b.dataset.k===fk[2])?.focus({preventScroll:true});
 }
 const campos=d=>[...$('d-'+d).querySelectorAll('input[id],textarea[id],#d-nov select')].filter(e=>e.id!=='c-txt');
@@ -261,18 +289,32 @@ function abrir(d,id,v){edit=id;abierto=d;if(d==='nov')$('n-color').innerHTML=col
   if(d==='entrega')$('e-volver').hidden=$('e-mas').hidden=!uno('tandas',id)?.entregada;
   if(d==='tanda'){ponFilas(v.filas||[]);ponHojas(v.hoja)}
   if(d==='proc'){$('r-h').textContent=id?'Editar hoja':'Hoja nueva';$('r-borrar').hidden=!id;$('r-desde').hidden=!!id;ponCopias();ponPasos(v.pasos?.length?v.pasos:[{}])}
-  if(d==='sumar'){const c=cols(uno('tandas',id)||{}).find(c=>c.id===v['s-col']);$('s-h').textContent=c?`${c.nombre}: hechas hoy`:'Prendas hechas hoy'}
-  if(d==='nov')verNov();if(d==='cobro'){$('c-det').open=!$('c-de').value;pintaCobro()}
+  if(d==='sumar'){const t=uno('tandas',id)||{},k=cols(t).find(c=>c.id===v['s-col']),X=tal(k).filter(x=>n(x.hechas)<utilT(t,k,x));$('s-talL').hidden=!X.length;$('s-talla').innerHTML=X.map(x=>`<option value="${esc(x.talla)}">${esc(x.talla)}, faltan ${num(utilT(t,k,x)-n(x.hechas))}</option>`).join('');const c=cols(uno('tandas',id)||{}).find(c=>c.id===v['s-col']);$('s-h').textContent=c?`${c.nombre}: hechas hoy`:'Prendas hechas hoy'}
+  if(d==='tanda')$('t-nums').open=['t-lote','t-ref','t-salida'].some(i=>$(i).value);if(d==='ins')verIns();if(d==='entrega')verRev();if(d==='nov')verNov();if(d==='cobro'){$('c-det').open=!$('c-de').value;pintaCobro()}
   $('d-'+d).showModal();alto();pintaHoja()}
 const cerrar=()=>$('d-'+abierto)?.close();
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(!document.querySelector('dialog[open]'))abierto=null}));
-function suma(id,k,cid,extra){const t=uno('tandas',id);if(!t)return;const d=hoy(),C=cols(t).map(c=>c.id===cid?{...c,hechas:Math.max(0,Math.min(util(t,c),n(c.hechas)+k))}:c);
+// Suma o resta en un color. Sin talla escogida, va llenando las tallas en orden.
+function sumaColor(t,c,k,talla){
+  if(!tal(c).length)return{...c,hechas:Math.max(0,Math.min(util(t,c),n(c.hechas)+k))};
+  let q=k;const T=tal(c).map(x=>{if(talla&&x.talla!==talla)return x;const h=Math.max(0,Math.min(utilT(t,c,x),n(x.hechas)+q));q-=h-n(x.hechas);return{...x,hechas:h}});
+  return{...c,tallas:T,hechas:suman(T,'hechas')}}
+function suma(id,k,cid,extra,talla){const t=uno('tandas',id);if(!t)return;const d=hoy(),C=cols(t).map(c=>c.id===cid?sumaColor(t,c,k,talla):c);
   const h=C.length?C.reduce((a,c)=>a+n(c.hechas),0):Math.max(0,Math.min(util(t),n(t.hechas)+k));
   const antes={hechas:n(t.hechas),colores:cols(t),dias:{...t.dias,[d]:n(t.dias?.[d])},marcas:t.marcas||{}};
   guardar('tandas/'+id,{hechas:h,colores:C,dias:{...t.dias,[d]:Math.max(0,n(t.dias?.[d])+h-n(t.hechas))},...extra});return()=>guardar('tandas/'+id,antes)}
-function fila(c={}){const d=document.createElement('div');d.className='fila';d.dataset.c=c.id||nid();d.innerHTML='<input aria-label="Color" placeholder="Color" maxlength="40"><label>Llegaron<input inputmode="numeric"></label><label>Hechas<input inputmode="numeric"></label><button type="button" data-a="quitar" aria-label="Quitar color">×</button>';
-  const[a,b,e]=d.querySelectorAll('input');a.value=c.nombre||'';b.value=n(c.cantidad)||'';e.value=n(c.hechas)||'';$('filas').append(d);return a}
-const leeFilas=()=>[...document.querySelectorAll('.fila[data-c]')].map(d=>{const[a,b,e]=d.querySelectorAll('input');return{id:d.dataset.c,nombre:a.value.trim(),cantidad:dig(b.value),hechas:dig(e.value)}});
+function fila(c={}){const d=document.createElement('div');d.className='fila';d.dataset.c=c.id||nid();d.innerHTML='<input aria-label="Color" placeholder="Color" maxlength="40"><label class="uno">Llegaron<input inputmode="numeric"></label><label class="uno">Hechas<input inputmode="numeric"></label><button type="button" data-a="quitar" aria-label="Quitar color">×</button><div class="tt"></div>';
+  const[a,b,e]=d.querySelectorAll('input');a.value=c.nombre||'';b.value=n(c.cantidad)||'';e.value=n(c.hechas)||'';$('filas').append(d);ponTallas(d,tal(c));return a}
+const leeTallas=()=>[...new Set($('t-tallas').value.split(/[,;\s-]+/).map(x=>x.trim().slice(0,12)).filter(Boolean))].slice(0,14);
+const leeTT=d=>[...d.querySelectorAll('.tt b[data-t]')].map(b=>{const l=b.nextElementSibling;return{talla:b.dataset.t,cantidad:dig(l.value),hechas:dig(l.nextElementSibling.value)}});
+// Arma los renglones de tallas de un color sin perder lo escrito.
+function ponTallas(d,antes=leeTT(d)){
+  const T=leeTallas(),[,a,b]=d.querySelectorAll('input'),box=d.querySelector('.tt');
+  if(!T.length){if(antes.length){a.value=suman(antes,'cantidad')||'';b.value=suman(antes,'hechas')||''}box.innerHTML='';d.classList.remove('con');return}
+  if(!antes.length&&dig(a.value)&&dig(a.value)%T.length===0){const q=dig(a.value)/T.length;let h=dig(b.value);antes=T.map(talla=>{const x=Math.min(q,h);h-=x;return{talla,cantidad:q,hechas:x}})}
+  d.classList.add('con');box.innerHTML='<span>Talla</span><span>Llegaron</span><span>Hechas</span>'+T.map(t=>{const x=antes.find(x=>x.talla===t)||{},e=esc(t);return`<b data-t="${e}">${e}</b><input inputmode="numeric" aria-label="Llegaron, talla ${e}" value="${n(x.cantidad)||''}"><input inputmode="numeric" aria-label="Hechas, talla ${e}" value="${n(x.hechas)||''}">`}).join('')+(T.length>1?'<button type="button" data-a="repite">Misma cantidad en todas las tallas</button>':'')}
+$('t-tallas').addEventListener('change',()=>{if(leeTallas().length&&!leeFilas().length)fila({nombre:'Único',cantidad:dig($('t-cantidad').value),hechas:dig($('t-hechas').value)});document.querySelectorAll('.fila[data-c]').forEach(d=>ponTallas(d));total()});
+const leeFilas=()=>[...document.querySelectorAll('.fila[data-c]')].map(d=>{const[a,b,e]=d.querySelectorAll('input'),T=leeTT(d);return{id:d.dataset.c,nombre:a.value.trim(),cantidad:T.length?suman(T,'cantidad'):dig(b.value),hechas:T.length?suman(T,'hechas'):dig(e.value),tallas:T}});
 function ponFilas(C){$('filas').innerHTML='';C.forEach(fila);total()}
 function total(){const F=leeFilas(),y=F.length>0;$('filas').hidden=!y;$('t-tot').hidden=y;$('t-suma').textContent=y?`En total llegaron ${num(F.reduce((a,c)=>a+c.cantidad,0))}`:''}
 $('filas').addEventListener('input',total);
@@ -313,33 +355,34 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instala=e;$('insta
 addEventListener('appinstalled',()=>{instala=null;$('instalar').hidden=true});
 $('instalar').onclick=async()=>{const e=instala;if(!e)return;instala=null;$('instalar').hidden=true;await e.prompt()};
 function verNov(){const t=uno('tandas',edit);if(!t)return;
-  $('n-lista').innerHTML=nov(t).map(x=>{const c=cols(t).find(c=>c.id===x.color);return`<div class="col"><p>${x.tipo==='danada'?pl(n(x.cantidad),'dañada','dañadas'):pl(n(x.cantidad),'faltante','faltantes')}${c?', '+esc(c.nombre):''}${x.tipo==='danada'?`<br><span class="soft">${x.paga?'La empresa las paga':'No las pagan'}</span>`:''}</p><button type="button" data-a="quitanov" data-k="${esc(x.id)}">Quitar</button></div>`}).join('');
+  $('n-lista').innerHTML=nov(t).map(x=>{const c=cols(t).find(c=>c.id===x.color);return`<div class="col"><p>${x.tipo==='danada'?pl(n(x.cantidad),'dañada','dañadas'):pl(n(x.cantidad),'faltante','faltantes')}${c?', '+esc(c.nombre):''}${x.talla?', talla '+esc(x.talla):''}${x.tipo==='danada'?`<br><span class="soft">${x.paga?'La empresa las paga':'No las pagan'}</span>`:''}</p><button type="button" data-a="quitanov" data-k="${esc(x.id)}">Quitar</button></div>`}).join('');
+  const nc=cols(t).find(c=>c.id===$('n-color').value)||cols(t)[0],nt=$('n-talla').value;$('n-talL').hidden=!tal(nc).length;$('n-talla').innerHTML=tal(nc).map(x=>`<option value="${esc(x.talla)}">${esc(x.talla)}</option>`).join('');if(tal(nc).some(x=>x.talla===nt))$('n-talla').value=nt;
   $('n-colL').hidden=!cols(t).length;$('n-dan').hidden=$('n-tipo').value!=='danada'}
-$('n-tipo').addEventListener('change',verNov);
-function guardaNov(t,N,resta,cid){
-  const v={...t,novedades:N},C=cols(t).map(c=>({...c,hechas:Math.min(util(v,c),Math.max(0,n(c.hechas)-(c.id===cid?resta:0)))}));v.colores=C;
+$('n-tipo').addEventListener('change',verNov);$('n-color').addEventListener('change',verNov);
+function guardaNov(t,N,resta,cid,talla){
+  const v={...t,novedades:N},C=cols(t).map(c=>{if(tal(c).length){const T=tal(c).map(x=>({...x,hechas:Math.min(utilT(v,c,x),Math.max(0,n(x.hechas)-(c.id===cid&&x.talla===talla?resta:0)))}));return{...c,tallas:T,hechas:suman(T,'hechas')}}return{...c,hechas:Math.min(util(v,c),Math.max(0,n(c.hechas)-(c.id===cid?resta:0)))}});v.colores=C;
   const h=C.length?C.reduce((a,c)=>a+c.hechas,0):Math.min(util(v),Math.max(0,n(t.hechas)-resta));
   const antes={novedades:nov(t),colores:cols(t),hechas:n(t.hechas),entregadas:n(t.entregadas)};
   guardar('tandas/'+t.id,{novedades:N,colores:C,hechas:h,entregadas:t.entregada?Math.min(util(v),Math.max(0,n(t.entregadas)-resta)):0});return()=>guardar('tandas/'+t.id,antes)}
 $('d-nov').querySelector('form').onsubmit=e=>{e.preventDefault();const t=uno('tandas',edit);if(!t)return cerrar();
-  const k=dig($('n-cant').value),dan=$('n-tipo').value==='danada',C=cols(t).find(c=>c.id===$('n-color').value)||cols(t)[0],q=util(t,C),cont=dan&&$('n-cont').value==='si',base=C||t;
+  const k=dig($('n-cant').value),dan=$('n-tipo').value==='danada',C=cols(t).find(c=>c.id===$('n-color').value)||cols(t)[0],X=tal(C).find(x=>x.talla===$('n-talla').value),q=X?utilT(t,C,X):util(t,C),cont=dan&&$('n-cont').value==='si',base=X||C||t;
   if(!k)return pide('n-cant','Escribe cuántas');if(k>q)return pide('n-cant','Solo quedan '+num(q));if(cont&&k>n(base.hechas))return pide('n-cant','Solo hay hechas '+num(n(base.hechas)));
-  const des=guardaNov(t,[...nov(t),{id:nid(),tipo:dan?'danada':'falto',cantidad:k,color:C?C.id:'',paga:dan&&$('n-paga').value==='si',fecha:hoy()}],cont?k:0,C?.id);cerrar();aviso('Quedó anotado',des)};
+  const des=guardaNov(t,[...nov(t),{id:nid(),tipo:dan?'danada':'falto',cantidad:k,color:C?C.id:'',talla:X?X.talla:'',paga:dan&&$('n-paga').value==='si',fecha:hoy()}],cont?k:0,C?.id,X?.talla);cerrar();aviso('Quedó anotado',des)};
 // Cuenta de cobro
 let cobra=new Set();const entregadas=()=>all('tandas').filter(t=>t.entregada).sort((a,b)=>a.entregada<b.entregada?1:-1);
 function textoCobro(){
   const L=entregadas().filter(t=>cobra.has(t.id)&&n(t.precio)).reverse(),v=i=>$(i).value.trim();if(!L.length)return'';
   const o=['*Cuenta de cobro*',new Date().toLocaleDateString('es',{day:'numeric',month:'long',year:'numeric'})];
   if(v('c-de'))o.push('De: '+v('c-de')+(v('c-ced')?', cédula '+v('c-ced'):''));if(v('c-para'))o.push('Para: '+v('c-para'));
-  for(const t of L){const C=cols(t).filter(c=>n(c.hechas)),g=pagadas(t);o.push('',`*${t.prenda}*, entregada ${fecha(t.entregada)}`);
-    if(C.length&&C.reduce((a,c)=>a+n(c.hechas),0)===n(t.entregadas))o.push(...C.map(c=>`${c.nombre}: ${num(n(c.hechas))}`));
+  for(const t of L){const C=cols(t).filter(c=>n(c.hechas)),g=pagadas(t);o.push('',`*${t.prenda}*, entregada ${fecha(t.entregada)}`);if(numeros(t))o.push(numeros(t));
+    if(C.length&&C.reduce((a,c)=>a+n(c.hechas),0)===n(t.entregadas))o.push(...C.map(c=>`${c.nombre}: ${num(n(c.hechas))}${tal(c).length?` (${tal(c).filter(x=>n(x.hechas)).map(x=>`talla ${x.talla}: ${num(n(x.hechas))}`).join(', ')})`:''}`));
     if(perd(t))o.push(`Llegaron ${num(n(t.cantidad))}, con ${textoNov(t)}`);
     o.push(`${pl(n(t.entregadas),'prenda','prendas')} x ${plata(n(t.precio))} = ${plata(n(t.entregadas)*n(t.precio))}`);
     if(g)o.push(`${pl(g,'dañada que se paga','dañadas que se pagan')} x ${plata(n(t.precio))} = ${plata(g*n(t.precio))}`)}
   o.push('',`*Total: ${plata(L.reduce((a,t)=>a+valor(t),0))}*`);if(v('c-pago'))o.push('Pago: '+v('c-pago'));return o.join('\n')}
 function pintaCobro(){
   const f=document.activeElement,k=f?.dataset?.a==='cobraesta'&&f.dataset.id;
-  $('c-lista').innerHTML=entregadas().map(t=>n(t.precio)?`<button type="button" class="op" role="checkbox" aria-checked="${cobra.has(t.id)}" data-a="cobraesta" data-id="${esc(t.id)}"><span>${esc(t.prenda)}, ${esc(fecha(t.entregada))}</span><span>${plata(valor(t))}</span></button>`:`<button type="button" class="op" data-a="ponprecio" data-id="${esc(t.id)}"><span>${esc(t.prenda)}, ${esc(fecha(t.entregada))}</span><span class="red">Poner precio</span></button>`).join('');
+  $('c-lista').innerHTML=entregadas().map(t=>n(t.precio)?`<button type="button" class="op" role="checkbox" aria-checked="${cobra.has(t.id)}" data-a="cobraesta" data-id="${esc(t.id)}"><span>${esc(titulo(t))}, ${esc(fecha(t.entregada))}</span><span>${plata(valor(t))}</span></button>`:`<button type="button" class="op" data-a="ponprecio" data-id="${esc(t.id)}"><span>${esc(titulo(t))}, ${esc(fecha(t.entregada))}</span><span class="red">Poner precio</span></button>`).join('');
   if(k)[...$('c-lista').children].find(b=>b.dataset.id===k)?.focus();
   const x=textoCobro();$('c-txt').value=x||'Escoge al menos una tanda que tenga precio.';$('c-copiar').disabled=!x;$('c-wa').hidden=!x;if(x)$('c-wa').href='https://wa.me/?text='+encodeURIComponent(x)}
 function abreCobro(id){cobra=new Set([id]);const d=uno('ajustes','cobro')||{};abrir('cobro',id,{'c-de':d.de,'c-ced':d.ced,'c-para':d.para,'c-pago':d.pago})}
@@ -349,6 +392,12 @@ $('c-det').addEventListener('change',()=>guardar('ajustes/cobro',{de:$('c-de').v
 function ponLetra(k,g){document.documentElement.style.setProperty('--z',k);document.documentElement.classList.toggle('xl',k>1.3);document.querySelectorAll('[data-a=letra]').forEach(b=>b.setAttribute('aria-checked',Number(b.dataset.k)===k));if(g)try{localStorage.setItem('letra',k)}catch(e){}}
 {let k;try{k=Number(localStorage.getItem('letra'))}catch(e){}ponLetra([1,1.15,1.35].includes(k)?k:1.15)}
 const acc={
+  insumos(id){abrir('ins',id,{})},
+  estadoins(_,b){const t=uno('tandas',edit);if(t)guardar('tandas/'+t.id,{insumos:ins(t).map(x=>x.id===b.dataset.k?{...x,estado:x.estado===b.dataset.e?'':b.dataset.e}:x)})},
+  quitains(_,b){const t=uno('tandas',edit);if(t)guardar('tandas/'+t.id,{insumos:ins(t).filter(x=>x.id!==b.dataset.k)})},
+  copiains(_,b){const t=uno('tandas',edit),o=uno('tandas',b.dataset.k);if(t&&o)guardar('tandas/'+t.id,{insumos:ins(o).map(x=>({id:nid(),nombre:x.nombre,cantidad:'',estado:''}))})},
+  revisa(_,b){const t=uno('tandas',edit),k=b.dataset.k;if(t)guardar('tandas/'+t.id,{revision:{...t.revision,[k]:!t.revision?.[k]}})},
+  repite(_,b){const I=[...b.closest('.tt').querySelectorAll('input')].filter((x,i)=>i%2===0);I.forEach(x=>x.value=I[0].value);total()},
   letra(_,b){ponLetra(Number(b.dataset.k),true)},
   novedad(id){const p=nov(uno('tandas',id)||{}).filter(x=>x.tipo==='danada').at(-1);abrir('nov',id,{'n-tipo':'falto','n-color':cols(uno('tandas',id)||{})[0]?.id,'n-cont':'no','n-paga':p?.paga?'si':'no'})},
   novde(){const id=edit;cerrar();acc.novedad(id)},
@@ -367,7 +416,7 @@ const acc={
   juntar(){traer(false)},
   reemplazar(){traer(true)},
   nueva(){abrir('tanda',null,{'t-llegada':hoy(),filas:[]})},
-  editar(id){const t=uno('tandas',id);if(t)abrir('tanda',id,{'t-prenda':t.prenda,'t-cantidad':n(t.cantidad),'t-hechas':n(t.hechas),'t-llegada':t.llegada,'t-entrega':t.entrega,'t-precio':n(t.precio)?num(t.precio):'','t-nota':t.nota,filas:cols(t)})},
+  editar(id){const t=uno('tandas',id);if(t)abrir('tanda',id,{'t-prenda':t.prenda,'t-cantidad':n(t.cantidad),'t-hechas':n(t.hechas),'t-llegada':t.llegada,'t-entrega':t.entrega,'t-precio':n(t.precio)?num(t.precio):'','t-nota':t.nota,'t-lote':t.lote,'t-ref':t.referencia,'t-salida':t.salida,'t-tallas':[...new Set(cols(t).flatMap(c=>tal(c).map(x=>x.talla)))].join(', '),filas:cols(t)})},
   mas(id,b){suma(id,Number(b.dataset.k))},
   sumar(id,b){abrir('sumar',id,{'s-col':b.dataset.k||''})},
   hoja(id){abrir('hoja',id,{})},
@@ -401,16 +450,17 @@ const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const pide=(i,m)=>{const e=typeof i==='string'?$(i):i;e.setCustomValidity(m);e.reportValidity();e.addEventListener('input',()=>e.setCustomValidity(''),{once:true})};
 $('t-prenda').addEventListener('change',()=>{if(edit)return;const A=all('tandas').filter(t=>t.prenda===$('t-prenda').value).sort((x,y)=>x.creada<y.creada?1:-1),a=A.find(t=>n(t.precio)),x=limpio($('t-prenda').value),b=A.map(t=>uno('hojas',t.hojaId)).find(Boolean)||hojas().filter(h=>x&&(' '+x+' ').includes(' '+limpio(h.nombre)+' ')).sort((p,q)=>q.nombre.length-p.nombre.length)[0];if(a&&!$('t-precio').value)$('t-precio').value=num(a.precio);if(b&&!$('t-hoja').value)$('t-hoja').value=b.id});
 for(const i of['t-precio','p-monto'])$(i).addEventListener('input',e=>{const v=dig(e.target.value);e.target.value=v?num(v):''});
-$('d-tanda').querySelector('form').onsubmit=e=>{e.preventDefault();const F=leeFilas(),c=F.length?F.reduce((a,x)=>a+x.cantidad,0):dig($('t-cantidad').value),h=F.length?F.reduce((a,x)=>a+x.hechas,0):dig($('t-hechas').value),p=$('t-prenda').value.trim();
-  if(!p)return pide('t-prenda','Escribe qué prenda es');for(const[k,x]of F.entries()){const I=document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input');if(!x.nombre)return pide(I[0],'Escribe el color');if(!x.cantidad)return pide(I[1],'Escribe cuántas llegaron');if(x.hechas>x.cantidad)return pide(I[2],'Son más de las que llegaron')}
-  const vieja=uno('tandas',edit)||{},N=nov(vieja).map(x=>F.length?x.color?x:{...x,color:F[0].id}:{...x,color:''}).filter(x=>!F.length||F.some(f=>f.id===x.color)),tv={cantidad:c,novedades:N};
-  for(const[k,x]of F.entries())if(x.hechas>util(tv,x))return pide(document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input')[2],'Con las dañadas y faltantes solo quedan '+num(util(tv,x)));
+$('d-tanda').querySelector('form').onsubmit=e=>{e.preventDefault();$('t-tallas').dispatchEvent(new Event('change'));const F=leeFilas(),c=F.length?F.reduce((a,x)=>a+x.cantidad,0):dig($('t-cantidad').value),h=F.length?F.reduce((a,x)=>a+x.hechas,0):dig($('t-hechas').value),p=$('t-prenda').value.trim();
+  if(!p)return pide('t-prenda','Escribe qué prenda es');for(const[k,x]of F.entries()){const I=document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input'),J=3;if(!x.nombre)return pide(I[0],'Escribe el color');if(!x.cantidad)return pide(I[x.tallas.length?J:1],'Escribe cuántas llegaron');const m=x.tallas.findIndex(y=>y.hechas>y.cantidad);if(m>=0)return pide(I[J+m*2+1],'Son más de las que llegaron');if(x.hechas>x.cantidad)return pide(I[2],'Son más de las que llegaron')}
+  const vieja=uno('tandas',edit)||{},N=nov(vieja).map(x=>F.length?x.color?x:{...x,color:F[0].id}:{...x,color:''}).filter(x=>!F.length||F.some(f=>f.id===x.color)).map(x=>{const T=tal(F.find(f=>f.id===x.color));return{...x,talla:!T.length?'':T.some(y=>y.talla===x.talla)?x.talla:(T.find(y=>y.cantidad>=n(x.cantidad))||T[0]).talla}}),tv={cantidad:c,novedades:N};
+  for(const[k,x]of F.entries()){const m=x.tallas.findIndex(y=>y.hechas>utilT(tv,x,y));if(m>=0)return pide(document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input')[4+m*2],'Con las dañadas y faltantes solo quedan '+num(utilT(tv,x,x.tallas[m])))}
+  for(const[k,x]of F.entries())if(!x.tallas.length&&x.hechas>util(tv,x))return pide(document.querySelectorAll('.fila[data-c]')[k].querySelectorAll('input')[2],'Con las dañadas y faltantes solo quedan '+num(util(tv,x)));
   if(!c)return pide('t-cantidad','Escribe cuántas llegaron');if(h>c)return pide('t-hechas','Son más de las que llegaron');if(!F.length&&h>util(tv))return pide('t-hechas','Con las dañadas y faltantes solo quedan '+num(util(tv)));
   const hv=$('t-hoja').value,H=uno('hojas',hv),Q=hv==='_'?{}:{hojaId:H?H.id:'',pasos:lista(H)};
-  const d={colores:F,novedades:N,...Q,prenda:p,cantidad:c,hechas:h,llegada:$('t-llegada').value,entrega:$('t-entrega').value,precio:dig($('t-precio').value),nota:$('t-nota').value.trim()};
+  const d={colores:F.map(x=>({...x,tallas:x.tallas.filter(y=>y.cantidad)})),lote:$('t-lote').value.trim(),referencia:$('t-ref').value.trim(),salida:$('t-salida').value.trim(),novedades:N,...Q,prenda:p,cantidad:c,hechas:h,llegada:$('t-llegada').value,entrega:$('t-entrega').value,precio:dig($('t-precio').value),nota:$('t-nota').value.trim()};
   if(edit)guardar('tandas/'+edit,d);else guardar('tandas/'+nid(),{...d,entregada:'',entregadas:0,dias:{},marcas:{},creada:Date.now()},'set');cerrar()};
-$('d-sumar').querySelector('form').onsubmit=e=>{e.preventDefault();const id=edit,t=uno('tandas',id),k=dig($('s-cant').value);if(!t)return cerrar();const c=cols(t).find(c=>c.id===$('s-col').value),f=util(t,c)-n((c||t).hechas);
-  if(!k)return pide('s-cant','Escribe cuántas hiciste');if(k>f)return pide('s-cant','Solo faltan '+num(f));const des=suma(id,k,$('s-col').value);cerrar();aviso(pl(k,'prenda sumada','prendas sumadas'),des)};
+$('d-sumar').querySelector('form').onsubmit=e=>{e.preventDefault();const id=edit,t=uno('tandas',id),k=dig($('s-cant').value);if(!t)return cerrar();const c=cols(t).find(c=>c.id===$('s-col').value),x=tal(c).find(x=>x.talla===$('s-talla').value),f=x?utilT(t,c,x)-n(x.hechas):util(t,c)-n((c||t).hechas);
+  if(!k)return pide('s-cant','Escribe cuántas hiciste');if(k>f)return pide('s-cant','Solo faltan '+num(f));const des=suma(id,k,$('s-col').value,null,x?.talla);cerrar();aviso(pl(k,'prenda sumada','prendas sumadas'),des)};
 $('d-proc').querySelector('form').onsubmit=e=>{e.preventDefault();const L=leePasos().filter(p=>p.nombre),x=$('r-nombre').value.trim();
   if(!x)return pide('r-nombre','Escribe la prenda');if(hojas().some(h=>h.id!==edit&&limpio(h.nombre)===limpio(x)))return pide('r-nombre','Ya hay una hoja con ese nombre');
   if(!L.length)return pide($('lpasos').querySelector('textarea'),'Escribe al menos un paso');
